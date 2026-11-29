@@ -174,8 +174,8 @@ settings:
 catalogs:
   default:
     '@kubb/core':
-      specifier: ^5.28.6
-      version: 5.28.6
+      specifier: ^5.29.0
+      version: 5.29.0
     '@types/node':
       specifier: 22.20.5
       version: 22.20.5
@@ -207,7 +207,7 @@ importers:
     devDependencies:
       '@kubb/core':
         specifier: 'catalog:'
-        version: 5.28.6
+        version: 5.29.0
       '@types/node':
         specifier: 'catalog:'
         version: 22.20.5
@@ -245,12 +245,12 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@kubb/ast@5.28.6':
-    resolution: {integrity: sha512-xcLZHNXnf+MFtBju3A4l5JWK7sBdAz8sfIRm05OaRzbDKXh30cjKl7RavwlsTxRNFQn2RI1geBRydMOeWg8DdQ==}
+  '@kubb/ast@5.29.0':
+    resolution: {integrity: sha512-n5aROjGmw/IlT1C50qP/Ss8cKqR9IFNexglFJmZzxXmuRb+EW4EQsqnSL3DlWz6Sn32T6GQRYySE1y1AR+SjXg==}
     engines: {node: '>=22.22'}
 
-  '@kubb/core@5.28.6':
-    resolution: {integrity: sha512-N8hal8Dv3mPXHBcldCRB4bJjj9VhTCN/2zyhy1nN+TGG54I0co/8Uzqd/qHQgoA9kLnzsw8qkx/zGAdOPAxrUA==}
+  '@kubb/core@5.29.0':
+    resolution: {integrity: sha512-wu9bPlm8nJAZW7dM00NjZ3rp1Z40kmDuQhyVCpE96nG0d2cbRxrl6gOKD4Pl365IYyNaclPPDcAmcljB30U0cw==}
     engines: {node: '>=22.22'}
 
   '@oxc-project/types@0.156.0':
@@ -1076,11 +1076,11 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@kubb/ast@5.28.6': {}
+  '@kubb/ast@5.29.0': {}
 
-  '@kubb/core@5.28.6':
+  '@kubb/core@5.29.0':
     dependencies:
-      '@kubb/ast': 5.28.6
+      '@kubb/ast': 5.29.0
       tinyexec: 1.3.1
       verkit: 0.5.0
 
