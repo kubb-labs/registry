@@ -4,7 +4,7 @@
   "artifact": {
     "kind": "npm",
     "package": "@kubb/adapter-oas",
-    "version": "5.30.1"
+    "version": "5.32.0"
   },
   "repository": {
     "url": "https://github.com/kubb-labs/kubb/tree/main/packages/adapter-oas"
@@ -12,7 +12,7 @@
   "submittedAt": "2026-10-12T20:11:53Z",
   "submittedBy": "stijnvanhulle",
   "publishedAt": "2026-10-12T20:11:53Z",
-  "reviewedAt": "2026-12-03T22:38:24Z",
+  "reviewedAt": "2026-12-05T09:56:58Z",
   "categories": [
     "openapi"
   ]
