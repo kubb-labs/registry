@@ -1,0 +1,19 @@
+{
+  "$schema": "https://kubb.dev/schemas/registry-record.json",
+  "id": "metatoy/kubb-plugin-validonce",
+  "artifact": {
+    "kind": "npm",
+    "package": "kubb-plugin-validonce",
+    "version": "0.7.0"
+  },
+  "repository": {
+    "url": "https://github.com/metatoy/validonce/tree/HEAD/kubb-plugin"
+  },
+  "submittedAt": "2026-12-07T23:21:43Z",
+  "submittedBy": "nhunsaker",
+  "publishedAt": "2026-12-07T23:21:43Z",
+  "reviewedAt": "2026-12-07T23:21:43Z",
+  "categories": [
+    "validation"
+  ]
+}
