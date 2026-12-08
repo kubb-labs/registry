@@ -32,9 +32,10 @@ jobs:
           # The approved commit, not the branch tip: if the branch moved, the push below is rejected.
           ref: ${{ github.event.review.commit_id }}
           fetch-depth: 0
+          persist-credentials: true
 
       - name: Setup Tools
-        uses: kubb-labs/config/.github/setup@a686d23ac88713dcc8e62461368b0b00ef167640 # main
+        uses: kubb-labs/config/.github/setup@19ebdb87eb7cca04341d007fa37561f4b5176b0b # main
         with:
           cache: 'false'
 
