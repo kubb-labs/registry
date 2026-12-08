@@ -39,6 +39,8 @@ jobs:
       - name: Check out code
         if: steps.existing.outputs.url == ''
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup Tools
         if: steps.existing.outputs.url == ''
