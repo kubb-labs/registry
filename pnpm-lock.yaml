@@ -184,8 +184,8 @@ settings:
 catalogs:
   default:
     '@kubb/core':
-      specifier: ^5.39.1
-      version: 5.39.1
+      specifier: ^5.40.0
+      version: 5.40.0
     '@types/node':
       specifier: 22.20.7
       version: 22.20.7
@@ -217,7 +217,7 @@ importers:
     devDependencies:
       '@kubb/core':
         specifier: 'catalog:'
-        version: 5.39.1
+        version: 5.40.0
       '@types/node':
         specifier: 'catalog:'
         version: 22.20.7
@@ -255,12 +255,12 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@kubb/ast@5.39.1':
-    resolution: {integrity: sha512-41PZBFmspxtvlEidOQQjmYgmsVdqC+zLRnQf2h2MTVEJWTBbLMUCHMXAL29wuGnSQG4VvbMNkFrCIGkvJIIi3w==}
+  '@kubb/ast@5.40.0':
+    resolution: {integrity: sha512-nVqPXmE8AcwBBWKMOh5Ss6+VMiA8zlYO8UpSRVWwXWlZO8HqEQ0sKp+kiwGf0ciLgLKzBEKxdsk2Kqv5nRiSAg==}
     engines: {node: '>=22.22'}
 
-  '@kubb/core@5.39.1':
-    resolution: {integrity: sha512-P4geNqaRDoH/3c/Z/pOTv8ZR2vbN+0jV00I1EP7xU03qhzIwodsZQdrnbhWvxPY/l6+TG5u9e7VgaTwJSO3l2A==}
+  '@kubb/core@5.40.0':
+    resolution: {integrity: sha512-0xFjvdMMOGIPb8ZJ6Bl93c8UGzdoCdjE12XLvGEWsXa22p85h9YHv7K5ZR7xs8u0Z8C420Z1BiH6lr27yKIlNw==}
     engines: {node: '>=22.22'}
 
   '@oxc-project/types@0.156.0':
@@ -957,10 +957,6 @@ packages:
     resolution: {integrity: sha512-Al01C2JIBnO2CXCAPbpAl6sUiOZHeThGtHYNTa51JRw9PyWOCdr+9Ong05R4qg/Sk3+H645E8ov1h2c58ityNw==}
     engines: {node: '>=20.0.0'}
 
-  tinyexec@1.4.0:
-    resolution: {integrity: sha512-PV6lIcJQh57aFeJDwx16JNHmgFRh5xguzallrDW1qe8nAghYgr5MKz2K5k7wEyV/ygZhdnIAP8+HZSarHPBCsg==}
-    engines: {node: '>=18'}
-
   tinyexec@1.5.1:
     resolution: {integrity: sha512-ncVVchJeBcLMSNzA59tp8kx2Z6KYoQxMexzwWxBAA5NctPBN2iJxAlfRAgIGAnnTCevY3MPO0MA2aPE070LYfw==}
     engines: {node: '>=18'}
@@ -1090,11 +1086,11 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@kubb/ast@5.39.1': {}
+  '@kubb/ast@5.40.0': {}
 
-  '@kubb/core@5.39.1':
+  '@kubb/core@5.40.0':
     dependencies:
-      '@kubb/ast': 5.39.1
+      '@kubb/ast': 5.40.0
       tinyexec: 1.5.1
       verkit: 0.5.0
 
@@ -1525,8 +1521,6 @@ snapshots:
 
   tinybench@6.2.3: {}
 
-  tinyexec@1.4.0: {}
-
   tinyexec@1.5.1: {}
 
   tinyglobby@0.2.17:
@@ -1587,7 +1581,7 @@ snapshots:
       picomatch: 4.0.7
       std-env: 4.3.0
       tinybench: 6.2.3
-      tinyexec: 1.4.0
+      tinyexec: 1.5.1
       tinyglobby: 0.2.17
       vite: 8.3.7(@types/node@22.20.7)(yaml@2.9.1)
       why-is-node-running: 3.2.1
