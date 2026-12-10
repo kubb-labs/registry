@@ -184,8 +184,8 @@ settings:
 catalogs:
   default:
     '@kubb/core':
-      specifier: ^5.40.0
-      version: 5.40.0
+      specifier: ^5.41.2
+      version: 5.41.2
     '@types/node':
       specifier: 22.20.7
       version: 22.20.7
@@ -217,7 +217,7 @@ importers:
     devDependencies:
       '@kubb/core':
         specifier: 'catalog:'
-        version: 5.40.0
+        version: 5.41.2
       '@types/node':
         specifier: 'catalog:'
         version: 22.20.7
@@ -255,12 +255,12 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@kubb/ast@5.40.0':
-    resolution: {integrity: sha512-nVqPXmE8AcwBBWKMOh5Ss6+VMiA8zlYO8UpSRVWwXWlZO8HqEQ0sKp+kiwGf0ciLgLKzBEKxdsk2Kqv5nRiSAg==}
+  '@kubb/ast@5.41.2':
+    resolution: {integrity: sha512-Ux9dXVlHMXg5iqTOBtkko4Vsaeg8X1TXsFRjLoOmUGjnJU/1jltbe0YlVmW/jAhxdmQVEVzUWms8pczWG68Q7g==}
     engines: {node: '>=22.22'}
 
-  '@kubb/core@5.40.0':
-    resolution: {integrity: sha512-0xFjvdMMOGIPb8ZJ6Bl93c8UGzdoCdjE12XLvGEWsXa22p85h9YHv7K5ZR7xs8u0Z8C420Z1BiH6lr27yKIlNw==}
+  '@kubb/core@5.41.2':
+    resolution: {integrity: sha512-QwH1gWA75OwcOXyWP9JgvFyA0F0PHYJMx7DVNEJn7Q05m1vjNfoeXtz/PsROy+Ukxu3Aq9lTPQVSamb6pQ/RZA==}
     engines: {node: '>=22.22'}
 
   '@oxc-project/types@0.156.0':
@@ -937,6 +937,10 @@ packages:
     resolution: {integrity: sha512-LJlKCCAUFKOuZxipUdYw1NzIITEsPcgyOG9LkvRJvuKj/bRzbuRY0ARXvL0pWGpsZvn8jku+LMep2eU0seHp8g==}
     engines: {node: ^10 || ^12 || >=14}
 
+  pretty-ms@10.0.0:
+    resolution: {integrity: sha512-6BWuxY2dCNgT45VnGzZcfNy7WeLqXiZqhhy4aHThTE6KI56R2ZBw9HQ7spPFKYchDizvJbPxTEknIpmW4FSmQA==}
+    engines: {node: '>=22'}
+
   require-from-string@2.0.2:
     resolution: {integrity: sha512-Xf0nWe6RseziFMu+Ap9biiUbmplq6S9/p+7w7YXP/JBHhrUDDUhwa+vANyubuqfZWTveU//DYVGsDG7RKL/vEw==}
     engines: {node: '>=0.10.0'}
@@ -1086,11 +1090,12 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@kubb/ast@5.40.0': {}
+  '@kubb/ast@5.41.2': {}
 
-  '@kubb/core@5.40.0':
+  '@kubb/core@5.41.2':
     dependencies:
-      '@kubb/ast': 5.40.0
+      '@kubb/ast': 5.41.2
+      pretty-ms: 10.0.0
       tinyexec: 1.5.1
       verkit: 0.5.0
 
@@ -1491,6 +1496,8 @@ snapshots:
       nanoid: 3.3.20
       picocolors: 1.1.1
       source-map-js: 1.2.2
+
+  pretty-ms@10.0.0: {}
 
   require-from-string@2.0.2: {}
 
