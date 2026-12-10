@@ -26,7 +26,7 @@ Your package needs:
 
 Reviewers check the same list in [REVIEW.md](REVIEW.md).
 
-[Submit to the registry](https://kubb.dev/docs/5.x/how-to/submit-to-the-registry) shows each file with a minimal example.
+[Publish a plugin](https://kubb.dev/docs/5.x/how-to/publish-a-plugin) shows each file with a minimal example.
 
 ### Submit
 
