@@ -4,7 +4,7 @@
   "artifact": {
     "kind": "npm",
     "package": "kubb-plugin-playwright",
-    "version": "0.1.0"
+    "version": "1.0.1"
   },
   "repository": {
     "url": "https://github.com/Ericlm/kubb-plugin-playwright"
@@ -12,7 +12,7 @@
   "submittedAt": "2026-10-31T20:14:46Z",
   "submittedBy": "Ericlm",
   "publishedAt": "2026-10-31T21:02:38Z",
-  "reviewedAt": "2026-10-31T21:02:38Z",
+  "reviewedAt": "2026-12-15T01:40:40Z",
   "categories": [
     "testing"
   ]
