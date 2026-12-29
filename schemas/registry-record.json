@@ -50,8 +50,9 @@
     },
     "releases": {
       "type": "array",
+      "maxItems": 2,
       "items": { "$ref": "#/definitions/release" },
-      "description": "Older approved versions that clients can still install, newest first, each with the compatibility its manifest declares. The bump adds the old pin when the new version changes compatibility. The current pin is not in it."
+      "description": "Older approved versions that clients can still install, newest first, each with the compatibility its manifest declares. The bump moves the old pin here and keeps the last two. The current pin is not in it."
     },
     "listing": {
       "type": "object",

@@ -206,30 +206,23 @@ export function compatibilityKey(compatibility: RegistryRelease['compatibility']
   return JSON.stringify([compatibility?.kubb ?? null, compatibility?.node ?? null])
 }
 
+/** How many older approved versions a record keeps for clients on an older Kubb or Node.js. */
+export const MAX_RELEASES = 2
+
 /**
- * The releases a bumped record keeps: the old pin goes first, then the older releases, and a release
- * stays only when no newer one, the new pin included, declares the same `compatibility`. A client
- * that can install the newer one never needs it, so the list holds at most one version per range.
+ * The releases a bumped record keeps: the old pin first, then the older releases, at most
+ * `MAX_RELEASES`. Clients pick the newest one whose `compatibility` fits.
  */
 export function nextReleases({
   record,
   previous,
-  compatibility,
 }: {
   /** The bumped record, which still holds the old releases. */
   record: RegistryRecord
   /** The old pin. */
   previous: RegistryRelease
-  /** What the new pin's manifest declares. */
-  compatibility: RegistryRelease['compatibility']
 }): RegistryRecord {
-  const seen = new Set([compatibilityKey(compatibility)])
-  const releases = [previous, ...(record.releases ?? [])].filter((release) => {
-    const key = compatibilityKey(release.compatibility)
-    if (seen.has(key)) return false
-    seen.add(key)
-    return true
-  })
+  const releases = [previous, ...(record.releases ?? [])].slice(0, MAX_RELEASES)
   const { releases: _releases, ...rest } = record
   return releases.length ? { ...rest, releases } : rest
 }

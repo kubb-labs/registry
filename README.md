@@ -49,7 +49,7 @@ Reviewers check the same list in [REVIEW.md](REVIEW.md).
 1. Within minutes, a bot comments with a link to the review pull request. If it reports a problem instead, fix it and edit the issue to run intake again.
 2. Checks on the pull request validate the record and docs, and load your extension with install scripts off.
 3. A maintainer reviews it against [REVIEW.md](REVIEW.md) and asks for changes in the pull request if needed.
-4. After the merge, the extension is listed. Each Monday, a bump pull request moves the pin to your newest version, which gets the same review. When the new version changes `compatibility`, the old version stays in `releases`, so projects on an older Kubb can still install it.
+4. After the merge, the extension is listed. Each Monday, a bump pull request moves the pin to your newest version, which gets the same review. The old version moves into `releases`, which keeps the last two approved versions, so projects on an older Kubb can still install one.
 
 ### From GitHub
 
@@ -92,7 +92,7 @@ A record lives at `extensions/<owner>/<slug>.json`, from the repository owner an
 | `listing`        | Reviewer | Optional `displayName`, `description`, `tags`, and `icon` overrides. |
 | `releases`       | Bot      | Older approved versions, newest first, for older Kubb versions.      |
 
-Each entry in `releases` holds an `artifact`, its `reviewedAt`, and the `compatibility` its manifest declares. The bump keeps one version per range: the newest. Reviewers don't edit it.
+Each entry in `releases` holds an `artifact`, its `reviewedAt`, and the `compatibility` its manifest declares. The bump keeps the last two approved versions. A version without a manifest is left out, since its compatibility is unknown. Reviewers don't edit it.
 
 A GitHub record pins a release tag and commit instead, as in the [protocol](PROTOCOL.md#get-baseindexjson). Timestamps are UTC to the second. Records owned by `kubb-labs` are `official`, all others `community`. See the [record schema](schemas/registry-record.json).
 

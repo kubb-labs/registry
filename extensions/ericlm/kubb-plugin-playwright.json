@@ -15,5 +15,19 @@
   "reviewedAt": "2026-12-15T01:40:40Z",
   "categories": [
     "testing"
+  ],
+  "releases": [
+    {
+      "artifact": {
+        "kind": "npm",
+        "package": "kubb-plugin-playwright",
+        "version": "0.1.0"
+      },
+      "reviewedAt": "2026-10-31T21:02:38Z",
+      "compatibility": {
+        "kubb": ">=5.15.0",
+        "node": ">=22.22"
+      }
+    }
   ]
 }

@@ -1,7 +1,7 @@
 /**
  * Moves each record's pinned version to npm `latest`, or to the latest GitHub release and its commit,
- * when that is newer, and stamps `reviewedAt`. The old pin stays in `releases` when the new version
- * declares a different `compatibility`, so clients on an older Kubb can still install it.
+ * when that is newer, and stamps `reviewedAt`. The old pin moves into `releases`, which keeps the last
+ * two approved versions, so clients on an older Kubb can still install one.
  * A version that fails validation (README.md) keeps the old pin and is reported instead.
  * When the new version ships its own overview (`docs/overview.md`, or a root `OVERVIEW.md`), the
  * registry copy is removed. Never runs extension code. Run weekly by .github/workflows/bump.yml, and
@@ -54,22 +54,19 @@ for (const { record, path, registryOverview } of records) {
   }
   const next = bumpRecord({ record, latest: latest.version, pin: latest.pin, now })
   if (!next) continue
-  const { problems, authorOverview, manifest } = await checkArtifact({ record: next, registryOverview, scope: SCOPE })
+  const { problems, authorOverview } = await checkArtifact({ record: next, registryOverview, scope: SCOPE })
   if (problems.length) {
     skipped.push(`- \`${record.id}\`: ${latest.version} not pinned (${problems.join('; ').replaceAll('`', "'")})`)
     continue
   }
   // The old pin passed review, so only its manifest matters here, not its docs.
   const old = (await checkArtifact({ record, registryOverview, verifyPin: false, scope: SCOPE })).manifest
-  const withReleases = old
-    ? nextReleases({ record: next, previous: releaseOf({ record, compatibility: old.compatibility }), compatibility: manifest?.compatibility })
-    : next
+  const withReleases = old ? nextReleases({ record: next, previous: releaseOf({ record, compatibility: old.compatibility }) }) : next
   writeRecord({ path, record: withReleases })
-  const kept = withReleases.releases?.[0]?.artifact.version === record.artifact.version
   const replacesOverview = authorOverview !== null && registryOverview !== null
   if (replacesOverview) rmSync(fromRoot(EXTENSIONS_DIR, path.replace(/\.json$/, '.md')))
   bumped.push(
-    `- \`${record.id}\`: ${record.artifact.version} → ${latest.version}${kept ? ` (keeps ${record.artifact.version} in releases, since the compatibility changed)` : ''}${replacesOverview ? ' (ships its own overview, so the registry copy is removed)' : ''}`,
+    `- \`${record.id}\`: ${record.artifact.version} → ${latest.version}${old ? ` (keeps ${record.artifact.version} in releases)` : ''}${replacesOverview ? ' (ships its own overview, so the registry copy is removed)' : ''}`,
   )
 }
 

@@ -135,6 +135,10 @@ describe('validateRecord for releases', () => {
     expect(validate([release('5.3.0'), release('4.9.1')])).toStrictEqual([])
   })
 
+  it('rejects more than two releases', () => {
+    expect(validate([release('5.3.0'), release('5.2.0'), release('5.1.0')]).length).toBeGreaterThan(0)
+  })
+
   it('rejects a release that is not older than the one before it', () => {
     expect(validate([release('5.3.0'), release('5.3.0')])).toStrictEqual([
       '/releases/1/artifact/version 5.3.0 must be lower than 5.3.0; releases go newest first',
@@ -174,29 +178,18 @@ describe('validateRecord for releases', () => {
 describe('nextReleases', () => {
   const bumped = { ...record, artifact: { ...record.artifact, version: '5.5.0' }, reviewedAt: '2026-10-19T08:00:00Z' }
   const previous = releaseOf({ record, compatibility: { kubb: '>=5.0.0' } })
+  const older = (version: string) => ({ artifact: { ...record.artifact, version }, reviewedAt: '2026-10-01T00:00:00Z' })
 
-  it('keeps the old pin when the new version changes compatibility', () => {
-    expect(nextReleases({ record: bumped, previous, compatibility: { kubb: '>=5.45.0' } })).toStrictEqual({ ...bumped, releases: [previous] })
+  it('moves the old pin into releases', () => {
+    expect(nextReleases({ record: bumped, previous })).toStrictEqual({ ...bumped, releases: [previous] })
   })
 
-  it('drops the old pin when the new version declares the same compatibility', () => {
-    expect(nextReleases({ record: bumped, previous, compatibility: { kubb: '>=5.0.0' } })).toStrictEqual(bumped)
+  it('keeps the last two approved versions, newest first', () => {
+    expect(nextReleases({ record: { ...bumped, releases: [older('5.3.0'), older('5.2.0')] }, previous }).releases).toStrictEqual([previous, older('5.3.0')])
   })
 
-  it('keeps one release per range, the newest', () => {
-    const older = { artifact: { ...record.artifact, version: '5.1.0' }, reviewedAt: '2026-10-01T00:00:00Z', compatibility: { kubb: '>=5.0.0' } }
-    const oldest = { artifact: { ...record.artifact, version: '4.0.0' }, reviewedAt: '2026-09-01T00:00:00Z' }
-    expect(nextReleases({ record: { ...bumped, releases: [older, oldest] }, previous, compatibility: { kubb: '>=5.45.0' } })).toStrictEqual({
-      ...bumped,
-      releases: [previous, oldest],
-    })
-  })
-
-  it('treats a missing compatibility as its own range', () => {
-    const none = releaseOf({ record, compatibility: undefined })
-    expect(none).toStrictEqual({ artifact: record.artifact, reviewedAt: record.reviewedAt })
-    expect(nextReleases({ record: bumped, previous: none, compatibility: { kubb: '>=5.45.0' } }).releases).toStrictEqual([none])
-    expect(nextReleases({ record: bumped, previous: none, compatibility: undefined }).releases).toBeUndefined()
+  it('leaves out a missing compatibility instead of writing undefined', () => {
+    expect(releaseOf({ record, compatibility: undefined })).toStrictEqual({ artifact: record.artifact, reviewedAt: record.reviewedAt })
   })
 })
 
