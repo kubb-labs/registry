@@ -5,6 +5,7 @@
  * Artifact problems do not stop intake: they go in the pull request for the reviewer (REVIEW.md).
  *
  * Reads the issue from the environment, never from the command line: ISSUE_BODY and ISSUE_AUTHOR.
+ * Discovery (scripts/discover.ts) sets DISCOVERED_SOURCE in place of the issue's Source.
  * Writes the issue comment to COMMENT_FILE on failure, and the pull request body to PR_BODY_FILE.
  */
 import { existsSync } from 'node:fs'
@@ -88,7 +89,7 @@ async function resolveGitHub(source: Extract<SubmissionSource, { kind: 'github' 
 const author = process.env.ISSUE_AUTHOR ?? ''
 
 const fields = parseIssueForm(process.env.ISSUE_BODY ?? '')
-const parsed = parseSource(fields.Source ?? '')
+const parsed = parseSource(process.env.DISCOVERED_SOURCE ?? fields.Source ?? '')
 if ('error' in parsed) fail(parsed.error)
 const { source } = parsed
 const { artifact, repositoryUrl } = source.kind === 'npm' ? await resolveNpm({ pkg: source.package, version: source.version }) : await resolveGitHub(source)

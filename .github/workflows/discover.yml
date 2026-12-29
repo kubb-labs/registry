@@ -1,0 +1,71 @@
+name: Discover
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 5 * * *'
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  # One extension per run. Repository content is untrusted: it reaches intake only as a validated
+  # URL, and no extension code runs. A source that fails intake is tried again on the next run.
+  discover:
+    name: Open a review pull request for a tagged extension
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    if: github.repository_owner == 'kubb-labs'
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: write
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Tools
+        uses: kubb-labs/config/.github/setup@581bb7927752df62f5fd1d392414116b790c63e9 # main
+        with:
+          cache: 'false'
+
+      - name: Find a new extension with the topic
+        id: discover
+        run: pnpm discover
+
+      - name: Write the record
+        id: submit
+        if: steps.discover.outputs.source != ''
+        env:
+          DISCOVERED_SOURCE: ${{ steps.discover.outputs.source }}
+          ISSUE_AUTHOR: ${{ steps.discover.outputs.owner }}
+          PR_BODY_FILE: ${{ runner.temp }}/submit-pr.md
+        run: pnpm submit
+
+      - name: Open the pull request
+        id: pr
+        if: steps.submit.outcome == 'success'
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        with:
+          branch: discovery/${{ steps.submit.outputs.id }}
+          add-paths: extensions/**
+          commit-message: 'feat: add ${{ steps.submit.outputs.id }}'
+          title: 'feat: add ${{ steps.submit.outputs.id }}'
+          body-path: ${{ runner.temp }}/submit-pr.md
+          labels: submission
+
+      # Pull requests opened with the workflow token do not trigger Validate, so start it here.
+      - name: Validate the pull request
+        if: steps.pr.outputs.pull-request-operation == 'created'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BRANCH: ${{ steps.pr.outputs.pull-request-branch }}
+        run: gh workflow run validate.yml --ref "$BRANCH"
