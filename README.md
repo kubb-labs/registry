@@ -9,7 +9,7 @@
 
 # Kubb extension registry
 
-The reviewed list of Kubb plugins, adapters, and parsers behind [kubb.dev/extensions](https://kubb.dev/extensions), [Kubb Studio](https://kubb.studio), and `kubb add`. Each record pins one exact version. Clients read it through the [registry protocol](PROTOCOL.md).
+The reviewed list of Kubb plugins and adapters behind [kubb.dev/extensions](https://kubb.dev/extensions), [Kubb Studio](https://kubb.studio), and `kubb add`. Each record pins one exact version. Clients read it through the [registry protocol](PROTOCOL.md).
 
 ## Submit an extension
 

@@ -19,7 +19,7 @@ type RegistryIndex = { version: 1; generatedAt: string; extensions: Array<Regist
 
 type RegistryEntry = {
   id: string // "kubb-labs/plugin-zod"
-  kind: 'plugin' | 'adapter' | 'parser'
+  kind: 'plugin' | 'adapter'
   type: 'official' | 'community'
   artifact: RegistryArtifact
   repository?: { url: string }
