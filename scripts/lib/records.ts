@@ -1,5 +1,5 @@
 /**
- * Pure helpers shared by the build, submit, bump, and validate scripts.
+ * Pure helpers shared by the build, intake, bump, and validate scripts.
  * Nothing here touches the network or the file system.
  */
 import { Ajv } from 'ajv'
@@ -242,13 +242,4 @@ export function nextReleases({
  */
 export function releaseOf({ record, compatibility }: { record: RegistryRecord; compatibility: RegistryRelease['compatibility'] }): RegistryRelease {
   return { artifact: record.artifact, ...(compatibility && { compatibility }) }
-}
-
-/**
- * Stamps a record as approved at `now`: `reviewedAt` always, and `publishedAt` too when the record
- * is not listed yet. `submittedAt` never changes.
- */
-export function approveRecord({ record, listed, now }: { record: RegistryRecord; listed: boolean; now: Date }): RegistryRecord {
-  const timestamp = toTimestamp(now)
-  return { ...record, ...(listed ? {} : { publishedAt: timestamp }), reviewedAt: timestamp }
 }

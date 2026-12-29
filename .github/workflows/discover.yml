@@ -11,19 +11,20 @@ concurrency:
   group: ${{ github.workflow }}
   cancel-in-progress: false
 
-# Lists extensions tagged with the `kubb-extension` topic without a pull request. Repository content
-# is untrusted, so no job that runs extension code can write: `find` writes the records with a
-# read-only token, `smoke` loads them with none, and only `commit` pushes. `blocked.json` keeps an id out.
+# Opens one pull request per new extension tagged with the `kubb-extension` topic, with auto-merge
+# on, so it merges once Validate passes. Repository content is untrusted: it reaches intake only as
+# validated names, and no extension code runs here. `blocked.json` keeps an id out.
 jobs:
   find:
-    name: Write records for tagged extensions
-    timeout-minutes: 15
+    name: Find tagged extensions
+    timeout-minutes: 10
     runs-on: ubuntu-latest
     if: github.repository_owner == 'kubb-labs'
     permissions:
       contents: read
+      pull-requests: read
     outputs:
-      ids: ${{ steps.discover.outputs.ids }}
+      sources: ${{ steps.discover.outputs.sources }}
     steps:
       - name: Check out code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -35,114 +36,69 @@ jobs:
         with:
           cache: 'false'
 
-      - name: Find tagged extensions and write their records
+      - name: Find tagged extensions
         id: discover
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: pnpm discover
 
-      - name: Upload the records
-        if: steps.discover.outputs.ids != '[]'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: records
-          path: extensions/
-          retention-days: 1
-
-  # The same check as the smoke job in validate.yml: no token, no secrets, no dependency cache.
-  smoke:
-    name: Load the new extensions
+  add:
+    name: Add ${{ matrix.source.id }}
     needs: find
-    if: needs.find.outputs.ids != '[]'
-    timeout-minutes: 15
+    if: needs.find.outputs.sources != '[]'
+    timeout-minutes: 10
     runs-on: ubuntu-latest
-    permissions: {}
-    outputs:
-      passed: ${{ steps.load.outputs.passed }}
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        source: ${{ fromJSON(needs.find.outputs.sources) }}
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: write
     steps:
       - name: Check out code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - name: Setup Node.js
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: '22.23.4'
-
-      - name: Download the records
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: records
-          path: extensions/
-
-      - name: Load each extension
-        id: load
-        env:
-          IDS: ${{ needs.find.outputs.ids }}
-        run: |
-          passed=()
-          for id in $(jq -r '.[]' <<<"$IDS"); do
-            if node scripts/smoke.ts --id "$id"; then passed+=("$id"); fi
-          done
-          echo "passed=$(jq -cn '$ARGS.positional' --args "${passed[@]}")" >> "$GITHUB_OUTPUT"
-
-  # Takes the records from `find`, which ran no extension code, and only the ids that `smoke` loaded.
-  commit:
-    name: Commit the records to main
-    needs: [find, smoke]
-    if: needs.smoke.outputs.passed != '[]'
-    timeout-minutes: 10
-    runs-on: ubuntu-latest
-    permissions:
-      actions: write
-      contents: write
-    steps:
-      - name: Check out code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
       - name: Setup Tools
         uses: kubb-labs/config/.github/setup@581bb7927752df62f5fd1d392414116b790c63e9 # main
         with:
           cache: 'false'
 
-      - name: Download the records
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: records
-          path: ${{ runner.temp }}/records
-
-      - name: Copy the records that loaded
+      - name: Write the record
+        id: intake
         env:
-          FOUND: ${{ needs.find.outputs.ids }}
-          PASSED: ${{ needs.smoke.outputs.passed }}
-          RECORDS: ${{ runner.temp }}/records
-        run: |
-          for id in $(jq -rn --argjson found "$FOUND" --argjson passed "$PASSED" '$found - ($found - $passed) | .[]'); do
-            [[ "$id" =~ ^[a-z0-9]+(-[a-z0-9]+)*/[a-z0-9]+(-[a-z0-9]+)*$ ]] || { echo "skipped $id: not an id"; continue; }
-            [[ -e "extensions/$id.json" ]] && { echo "skipped $id: already listed"; continue; }
-            mkdir -p "extensions/${id%/*}"
-            cp "$RECORDS/$id.json" "extensions/$id.json"
-            git add "extensions/$id.json"
-          done
+          GITHUB_TOKEN: ${{ github.token }}
+          SOURCE_OWNER: ${{ matrix.source.owner }}
+          SOURCE_REPO: ${{ matrix.source.repo }}
+          SOURCE_FOLDER: ${{ matrix.source.folder }}
+          PR_BODY_FILE: ${{ runner.temp }}/pr.md
+        run: pnpm intake
 
-      - name: Validate the registry
-        run: pnpm validate
+      - name: Open the pull request
+        id: pr
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        with:
+          branch: discovery/${{ steps.intake.outputs.id }}
+          add-paths: extensions/**
+          commit-message: 'feat: add ${{ steps.intake.outputs.id }}'
+          title: 'feat: add ${{ steps.intake.outputs.id }}'
+          body-path: ${{ runner.temp }}/pr.md
+          labels: discovery
+          delete-branch: true
 
-      - name: Commit and push
-        id: push
-        run: |
-          git diff --cached --quiet && exit 0
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "feat: add $(git diff --cached --name-only | sed 's|^extensions/||; s|\.json$||' | paste -sd ' ')"
-          git push origin HEAD:main
-          echo "pushed=true" >> "$GITHUB_OUTPUT"
-
-      # A push with the workflow token does not trigger Deploy, so start it here.
-      - name: Deploy
-        if: steps.push.outputs.pushed == 'true'
+      # Pull requests opened with the workflow token start no workflows, so start Validate here.
+      # Its checks on the head commit are the ones branch protection requires before auto-merge.
+      - name: Validate and merge when it passes
+        if: steps.pr.outputs.pull-request-operation == 'created'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: gh workflow run deploy.yml --ref main
+          BRANCH: ${{ steps.pr.outputs.pull-request-branch }}
+          NUMBER: ${{ steps.pr.outputs.pull-request-number }}
+        run: |
+          gh workflow run validate.yml --ref "$BRANCH"
+          gh pr merge "$NUMBER" --auto --squash

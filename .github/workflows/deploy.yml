@@ -14,8 +14,9 @@ on:
       - package.json
       - .github/workflows/deploy.yml
   schedule:
-    # Daily at 05:43 UTC, so download and star counts stay current.
-    - cron: '43 5 * * *'
+    # Auto-merges by the workflow token push without starting workflows, so deploy every 30 minutes.
+    # This also keeps download and star counts current.
+    - cron: '15,45 * * * *'
   workflow_dispatch:
 
 permissions: {}

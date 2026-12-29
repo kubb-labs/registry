@@ -63,4 +63,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           BRANCH: ${{ steps.pr.outputs.pull-request-branch }}
-        run: gh workflow run validate.yml --ref "$BRANCH"
+          NUMBER: ${{ steps.pr.outputs.pull-request-number }}
+        run: |
+          gh workflow run validate.yml --ref "$BRANCH"
+          gh pr merge "$NUMBER" --auto --squash

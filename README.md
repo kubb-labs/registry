@@ -9,38 +9,31 @@
 
 # Kubb extension registry
 
-The reviewed list of Kubb plugins, adapters, and parsers behind [kubb.dev/extensions](https://kubb.dev/extensions), [Kubb Studio](https://kubb.studio), and `kubb add`. Each record pins one exact version. Clients read it through the [registry protocol](PROTOCOL.md).
+The validated list of Kubb plugins, adapters, and parsers behind [kubb.dev/extensions](https://kubb.dev/extensions), [Kubb Studio](https://kubb.studio), and `kubb add`. Each record pins one exact version. Clients read it through the [registry protocol](PROTOCOL.md).
 
-## Submit an extension
-
-### Before you submit
+## Add an extension
 
 Your package needs:
 
+- A public GitHub repository you own, or one owned by an organization you belong to.
 - A version on npm, or a [GitHub release](#from-github).
 - `kubb-extension.json` at the package root, naming the factory users call, such as `pluginGraphql`.
 - `docs/overview.md`, plus optional `docs/options.md` and `docs/guides/`. See [Extension docs](https://kubb.dev/docs/5.x/reference/kit/extension-docs).
 - `kubb` or `@kubb/core` as a peer dependency, and a `repository` field that points to GitHub.
-- No install scripts, or only ones the overview explains.
-- A GitHub repository you own, or one owned by an organization you belong to.
 
-Reviewers check the same list in [REVIEW.md](REVIEW.md).
-
-[Publish a plugin](https://kubb.dev/docs/5.x/how-to/publish-a-plugin) shows each file with a minimal example.
-
-### Submit with a topic
-
-Add the `kubb-extension` topic to your public GitHub repository:
+[Publish a plugin](https://kubb.dev/docs/5.x/how-to/publish-a-plugin) shows each file with a minimal example. Then add the `kubb-extension` topic to the repository:
 
 ```bash
 gh repo edit --add-topic kubb-extension
 ```
 
-Every 30 minutes, the registry lists each tagged folder that holds `kubb-extension.json` and `package.json` and is not listed yet, with no pull request. A version is listed only when its manifest and docs pass validation and it loads with install scripts off. One that fails is tried again on the next run.
+Every 30 minutes, the registry opens a pull request for each tagged folder that holds `kubb-extension.json` and `package.json` and is not listed yet. It pins npm `latest`, or the latest GitHub release. The pull request merges by itself once Validate passes, and the next deploy lists the extension.
 
-Only a repository admin can set a topic, so the repository owner is the submitter. Forks and archived repositories are skipped. A discovered record has no categories until a maintainer adds them.
+Only a repository admin can set a topic, so the repository owner is the submitter. Forks and archived repositories are skipped. A version whose manifest or docs fail validation gets no pull request, and is tried again on the next run.
 
-### Remove an extension
+Each Monday, the bump opens a pull request that moves pins to the newest versions, and it merges the same way. The old pin moves into `releases`, which keeps the last two versions, so projects on an older Kubb can still install one.
+
+## Remove an extension
 
 Add its id and the reason to [`blocked.json`](blocked.json) in a pull request:
 
@@ -48,30 +41,7 @@ Add its id and the reason to [`blocked.json`](blocked.json) in a pull request:
 [{ "id": "acme/kubb-plugin-graphql", "reason": "Ships a crypto miner." }]
 ```
 
-After the merge, the next deploy leaves it out of the index. Discovery, intake, and the bump skip it, and its record stays in `extensions/` as history.
-
-### Submit with an issue
-
-1. Open a [submission issue](https://github.com/kubb-labs/registry/issues/new?template=submit-extension.yml).
-2. In **Source**, enter one of these:
-
-   | You have                              | Enter                                                             |
-   | ------------------------------------- | ----------------------------------------------------------------- |
-   | An npm package (pins `latest`)        | `@acme/kubb-plugin-graphql`                                       |
-   | A specific npm version                | `@acme/kubb-plugin-graphql@1.2.3`                                 |
-   | An npm page                           | `https://www.npmjs.com/package/@acme/kubb-plugin-graphql`         |
-   | A package folder in a GitHub monorepo | `https://github.com/acme/kubb-plugins/tree/main/packages/graphql` |
-   | A GitHub release, package not on npm  | `https://github.com/acme/kubb-plugin-graphql/tree/v1.2.0`         |
-
-3. Tick every category that fits. The first tick is the main one.
-4. Submit the issue.
-
-### What happens next
-
-1. Within minutes of an issue, the review pull request opens. A bot comments with its link, or with the problem to fix before you edit the issue to run intake again.
-2. Checks on the pull request validate the record and docs, and load your extension with install scripts off.
-3. A maintainer reviews it against [REVIEW.md](REVIEW.md) and asks for changes in the pull request if needed.
-4. After the merge, the extension is listed. Each Monday, a bump pull request moves the pin to your newest version, which gets the same review. The old version moves into `releases`, which keeps the last two approved versions, so projects on an older Kubb can still install one.
+After the merge, the next deploy leaves it out of the index. Discovery, intake, and the bump skip it, and its record stays in `extensions/` as history. To hold back a single discovery pull request, close it: the next run opens it again unless the id is blocked.
 
 ### From GitHub
 
@@ -82,7 +52,7 @@ A package that is not on npm installs from a GitHub release, as `github:<owner>/
 - Committed build files, with `main`, `module`, and `exports` pointing to them, and `files` listing them and `kubb-extension.json`.
 - No `preinstall`, `install`, `postinstall`, `prepare`, `prepack`, `prepublish`, `publish`, or `build` script, and no `workspaces`.
 
-Submit the repository URL, or add a tag to pin an older release.
+The registry pins the latest release.
 
 ## Records
 
@@ -107,24 +77,24 @@ A record lives at `extensions/<owner>/<slug>.json`, from the repository owner an
 }
 ```
 
-| Field            | Set by   | Meaning                                                                     |
-| ---------------- | -------- | --------------------------------------------------------------------------- |
-| `id`             | Bot      | `<owner>/<slug>`, equal to the file path.                                   |
-| `artifact`       | Bot      | The pinned npm version and its tarball integrity, or GitHub tag and commit. |
-| `repository.url` | Bot      | The source on GitHub.                                                       |
-| `submittedAt`    | Bot      | When it was submitted. Never changes.                                       |
-| `publishedAt`    | Reviewer | When the first version was approved. Never changes.                         |
-| `reviewedAt`     | Reviewer | When the pinned version was approved.                                       |
-| `categories`     | Reviewer | Slugs from [`categories.json`](categories.json), main first.                |
-| `listing`        | Reviewer | Optional `displayName`, `description`, `tags`, and `icon` overrides.        |
-| `releases`       | Bot      | Older approved versions, newest first, for older Kubb versions.             |
+| Field            | Set by     | Meaning                                                                     |
+| ---------------- | ---------- | --------------------------------------------------------------------------- |
+| `id`             | Bot        | `<owner>/<slug>`, equal to the file path.                                   |
+| `artifact`       | Bot        | The pinned npm version and its tarball integrity, or GitHub tag and commit. |
+| `repository.url` | Bot        | The source on GitHub.                                                       |
+| `submittedAt`    | Bot        | When it was submitted. Never changes.                                       |
+| `publishedAt`    | Bot        | When the first version was added. Never changes.                            |
+| `reviewedAt`     | Bot        | When the pinned version passed validation.                                  |
+| `categories`     | Maintainer | Slugs from [`categories.json`](categories.json), main first.                |
+| `listing`        | Maintainer | Optional `displayName`, `description`, `tags`, and `icon` overrides.        |
+| `releases`       | Bot        | Older versions, newest first, for older Kubb versions.                      |
 
-Each entry in `releases` holds an `artifact` and the `compatibility` its manifest declares. The bump keeps the last two approved versions. A version without a manifest is left out, since its compatibility is unknown. Reviewers don't edit it.
+Each entry in `releases` holds an `artifact` and the `compatibility` its manifest declares. The bump keeps the last two versions. A version without a manifest is left out, since its compatibility is unknown.
 
 A GitHub record pins a release tag and commit instead, as in the [protocol](PROTOCOL.md#get-baseindexjson). Timestamps are UTC to the second. Records owned by `kubb-labs` are `official`, all others `community`. See the [record schema](schemas/registry-record.json).
 
 > [!NOTE]
-> If a version ships no `docs/overview.md` (or older root `OVERVIEW.md`), the reviewer writes one at `extensions/<owner>/<slug>.md`. A bump to a version with its own overview deletes it.
+> If a version ships no `docs/overview.md` (or older root `OVERVIEW.md`), a maintainer can write one at `extensions/<owner>/<slug>.md`. A bump to a version with its own overview deletes it.
 
 ## Validation
 
@@ -144,14 +114,12 @@ Online, it checks that the pinned version exists, that npm still serves the tarb
 
 ## Workflows
 
-| Workflow                                   | Runs on                                | Does                                                              |
-| ------------------------------------------ | -------------------------------------- | ----------------------------------------------------------------- |
-| [Submit](.github/workflows/submit.yml)     | A `submission` or `submit:` issue      | Writes the record and opens the review pull request.              |
-| [Discover](.github/workflows/discover.yml) | Every 30 minutes                       | Lists new repositories with the `kubb-extension` topic on `main`. |
-| [Validate](.github/workflows/validate.yml) | Pull requests, pushes, other workflows | Checks code and records, and loads changed extensions.            |
-| [Approve](.github/workflows/approve.yml)   | An approving review                    | Stamps the approved records.                                      |
-| [Bump](.github/workflows/bump.yml)         | Mondays, plugins releases              | Opens a pull request that moves pins to the newest versions.      |
-| [Deploy](.github/workflows/deploy.yml)     | Pushes to `main`, daily                | Publishes to GitHub Pages.                                        |
+| Workflow                                   | Runs on                                | Does                                                                      |
+| ------------------------------------------ | -------------------------------------- | ------------------------------------------------------------------------- |
+| [Discover](.github/workflows/discover.yml) | Every 30 minutes                       | Opens an auto-merging pull request per new `kubb-extension` repository.   |
+| [Validate](.github/workflows/validate.yml) | Pull requests, pushes, other workflows | Checks code and records, and loads changed extensions.                    |
+| [Bump](.github/workflows/bump.yml)         | Mondays, plugins releases              | Opens an auto-merging pull request that moves pins to the newest version. |
+| [Deploy](.github/workflows/deploy.yml)     | Pushes to `main`, every 30 minutes     | Publishes to GitHub Pages.                                                |
 
 ## Development
 
@@ -160,7 +128,6 @@ Requires pnpm and Node.js 22.18 or later.
 ```sh
 pnpm install
 pnpm build       # writes dist/ from the records
-pnpm run approve # stamps changed records (the Approve workflow runs this)
 pnpm test
 pnpm typecheck
 pnpm lint

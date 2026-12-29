@@ -75,7 +75,7 @@ for (const { record, path, registryOverview } of records) {
 }
 
 const summary = [
-  'Moves registry pins to the npm `latest` version or the latest GitHub release. Review each new version against [REVIEW.md](https://github.com/kubb-labs/registry/blob/main/REVIEW.md) before merging.',
+  'Moves registry pins to the npm `latest` version or the latest GitHub release. It merges once Validate passes.',
   '',
   bumped.length ? '### Bumped' : 'No record needs a bump.',
   ...bumped,

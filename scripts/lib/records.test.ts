@@ -1,15 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-  applyListing,
-  approveRecord,
-  bumpRecord,
-  nextReleases,
-  recordDateProblems,
-  registryTypeOf,
-  releaseOf,
-  validateManifest,
-  validateRecord,
-} from './records.ts'
+import { applyListing, bumpRecord, nextReleases, recordDateProblems, registryTypeOf, releaseOf, validateManifest, validateRecord } from './records.ts'
 import type { RegistryRecord } from './types.ts'
 
 const known = new Set(['validation', 'types'])
@@ -299,17 +289,5 @@ describe('bumpRecord', () => {
 
   it('refuses a pin of the other kind', () => {
     expect(() => bumpRecord({ record, latest: '5.5.0', pin: { tag: 'v5.5.0', commit }, now: new Date() })).toThrow('cannot take a GitHub pin')
-  })
-})
-
-describe('approveRecord', () => {
-  const now = new Date('2026-10-14T09:30:00.500Z')
-
-  it('stamps publishedAt and reviewedAt on a new record', () => {
-    expect(approveRecord({ record, listed: false, now })).toStrictEqual({ ...record, publishedAt: '2026-10-14T09:30:00Z', reviewedAt: '2026-10-14T09:30:00Z' })
-  })
-
-  it('keeps publishedAt on a listed record and moves reviewedAt only', () => {
-    expect(approveRecord({ record, listed: true, now })).toStrictEqual({ ...record, reviewedAt: '2026-10-14T09:30:00Z' })
   })
 })
