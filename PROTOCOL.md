@@ -24,10 +24,17 @@ type RegistryEntry = {
   artifact: RegistryArtifact
   repository?: { url: string }
   manifest: ExtensionManifest // kubb-extension.json at the pinned version, with the record's categories and listing applied
+  releases?: Array<RegistryRelease> // newest first, starting with `artifact`
   stats?: { downloads?: number; weekly?: number; stars?: number }
   submittedAt: string
   publishedAt: string
   reviewedAt: string
+}
+
+type RegistryRelease = {
+  artifact: RegistryArtifact
+  reviewedAt: string
+  compatibility?: { kubb?: string; node?: string } // what that version's kubb-extension.json declares
 }
 
 type RegistryArtifact =
@@ -38,7 +45,16 @@ type RegistryArtifact =
 - Install an `npm` artifact as `<package>@<version>`.
 - Install a `github` artifact as `github:<owner>/<repo>#<commit>`, never by its tag. `package` is the `name` in the root `package.json`, and `version` is the release that `tag` names.
 - Skip an entry whose `artifact.kind` you do not know, ignore unknown keys, and reject an index whose `version` is not `1`.
+- `releases` lists the approved versions a client can install, newest first. The first one is always `artifact`. The list is left out when `artifact` is the only one.
 - `manifest` is `kubb-extension.json` ([schema](https://github.com/kubb-labs/kubb/blob/main/packages/core/schemas/kubb-extension.json), with types in `@kubb/core`). `manifest.kind` always equals `kind`.
+
+### Pick a release
+
+1. Read `releases`, or `[{ artifact, compatibility: manifest.compatibility }]` when it is missing.
+2. Install the first release whose `compatibility.kubb` and `compatibility.node` both fit the installed versions. A missing range fits any version.
+3. If none fits, install nothing and name the range that the newest release needs, such as "Needs Kubb >=5.45.0".
+
+`manifest`, `overview`, `options`, and `guides` describe `artifact` only. An older release may have other options.
 
 ## `GET <base>/<owner>/<slug>.json`
 

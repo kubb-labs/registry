@@ -172,6 +172,25 @@ describe('buildRegistry', () => {
     )
   })
 
+  it('lists older releases after the current pin, without reading their tarballs', async () => {
+    vi.spyOn(console, 'log').mockImplementation(() => {})
+    vi.spyOn(console, 'warn').mockImplementation(() => {})
+    stubFetch(routes)
+    const older = {
+      artifact: { kind: 'npm' as const, package: '@acme/kubb-plugin-y', version: '1.0.0' },
+      reviewedAt: '2026-10-01T00:00:00Z',
+      compatibility: { kubb: '>=5.0.0' },
+    }
+
+    const { index, details } = await buildRegistry([{ record: { ...withDocs, releases: [older] }, path: 'acme/kubb-plugin-y.json', registryOverview: null }])
+
+    const releases = [{ artifact: withDocs.artifact, reviewedAt: dates.reviewedAt }, older]
+    expect(index.extensions[0]?.releases).toStrictEqual(releases)
+    expect(details[0]?.releases).toStrictEqual(releases)
+    const urls = vi.mocked(globalThis.fetch).mock.calls.map(([url]) => String(url))
+    expect(urls.filter((url) => url.includes('1.0.0'))).toStrictEqual([])
+  })
+
   it('reads a GitHub release from the archive of its commit, without npm or tag requests', async () => {
     vi.spyOn(console, 'log').mockImplementation(() => {})
     const warnings = vi.spyOn(console, 'warn').mockImplementation(() => {})

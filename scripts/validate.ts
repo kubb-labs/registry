@@ -9,12 +9,13 @@
  * `kubb-extension.json` and the `docs/` folder read from its verified npm tarball or GitHub archive
  * pass the schema, the semantic checks, and the docs rules. A GitHub release also passes the
  * `package.json` rules, its tag still points to the pinned commit, and npm does not list its name.
+ * Each older release exists and its manifest declares the `compatibility` the record stores.
  *
  * Usage: node scripts/validate.ts [--online] [--changed] [--base <ref>]
  */
 import { parseArgs } from 'node:util'
 import { changedRecords, recordAt } from './lib/changes.ts'
-import { checkArtifact } from './lib/check.ts'
+import { checkArtifact, releaseCompatibilityProblems } from './lib/check.ts'
 import { type LoadedRecord, loadRecords } from './lib/load.ts'
 import { EXTENSIONS_DIR } from './lib/paths.ts'
 import { recordDateProblems } from './lib/records.ts'
@@ -48,9 +49,10 @@ if (values.changed) {
 if (values.online) {
   const problems = (
     await Promise.all(
-      selected.map(async ({ record, path, registryOverview }) =>
-        (await checkArtifact({ record, registryOverview })).problems.map((problem) => `${EXTENSIONS_DIR}/${path}: ${problem}`),
-      ),
+      selected.map(async ({ record, path, registryOverview }) => {
+        const [{ problems }, releases] = await Promise.all([checkArtifact({ record, registryOverview }), releaseCompatibilityProblems({ record })])
+        return [...problems, ...releases].map((problem) => `${EXTENSIONS_DIR}/${path}: ${problem}`)
+      }),
     )
   ).flat()
   if (problems.length) fail(problems)

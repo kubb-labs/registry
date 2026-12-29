@@ -48,6 +48,11 @@
       "items": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
       "description": "Reviewer-owned categories from registry/categories.json. The first is the main one and overrides the manifest's category."
     },
+    "releases": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/release" },
+      "description": "Older approved versions that clients can still install, newest first, each with the compatibility its manifest declares. The bump adds the old pin when the new version changes compatibility. The current pin is not in it."
+    },
     "listing": {
       "type": "object",
       "additionalProperties": false,
@@ -106,6 +111,21 @@
           "description": "Release tag, e.g. 'v1.2.0'."
         },
         "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$", "description": "The full commit SHA the tag points to. Installs use it, never the tag." }
+      }
+    },
+    "release": {
+      "type": "object",
+      "required": ["artifact", "reviewedAt"],
+      "additionalProperties": false,
+      "properties": {
+        "artifact": { "oneOf": [{ "$ref": "#/definitions/npmArtifact" }, { "$ref": "#/definitions/githubArtifact" }] },
+        "reviewedAt": { "$ref": "#/definitions/timestamp", "description": "When this version was approved." },
+        "compatibility": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "The compatibility in the version's kubb-extension.json. Left out when the manifest declares none.",
+          "properties": { "kubb": { "type": "string" }, "node": { "type": "string" } }
+        }
       }
     },
     "timestamp": {

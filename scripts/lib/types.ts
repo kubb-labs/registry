@@ -1,4 +1,4 @@
-import type { ExtensionManifest, RegistryArtifact } from '@kubb/core'
+import type { ExtensionManifest, RegistryArtifact, RegistryDetail, RegistryEntry } from '@kubb/core'
 
 /**
  * Types for the registry's own files. The manifest and protocol types come from `@kubb/core`.
@@ -20,7 +20,30 @@ export type RegistryRecord = {
   categories?: Array<string>
   /** Reviewer overrides applied over the manifest. */
   listing?: Partial<Pick<ExtensionManifest, 'displayName' | 'description' | 'tags' | 'icon'>>
+  /** Older approved versions that clients can still install, newest first. The current pin is not in it. */
+  releases?: Array<RegistryRelease>
 }
+
+/**
+ * One approved version: its pin, when it was approved, and the `compatibility` its manifest declares.
+ * A client installs the newest release whose ranges fit its Kubb and Node.js versions.
+ */
+export type RegistryRelease = {
+  artifact: RegistryArtifact
+  reviewedAt: string
+  compatibility?: ExtensionManifest['compatibility']
+}
+
+/**
+ * An `index.json` entry with its releases, newest first, starting with the current pin. Left out
+ * when the record has no older releases.
+ *
+ * @todo Move into `RegistryEntry` in `@kubb/core` once clients read it.
+ */
+export type RegistryIndexEntry = RegistryEntry & { releases?: Array<RegistryRelease> }
+
+/** A `<owner>/<slug>.json` detail with its releases. */
+export type RegistryIndexDetail = RegistryDetail & { releases?: Array<RegistryRelease> }
 
 /** A pin to a GitHub release: the tag and the commit it points to, at the repository root. */
 export type GitHubArtifact = Extract<RegistryArtifact, { kind: 'github' }>

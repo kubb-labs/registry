@@ -7,7 +7,7 @@ import addFormats from 'ajv-formats'
 import { type ExtensionManifest, manifestProblems } from '@kubb/core'
 import manifestSchema from '@kubb/core/schemas/kubb-extension.json' with { type: 'json' }
 import recordSchema from '../../schemas/registry-record.json' with { type: 'json' }
-import type { GitHubArtifact, RegistryRecord } from './types.ts'
+import type { GitHubArtifact, RegistryRecord, RegistryRelease } from './types.ts'
 
 /** Owners and slugs: lowercase words joined by single hyphens. */
 export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
@@ -83,6 +83,32 @@ export function validateRecord({
   const repo = parseRepositoryUrl(repository.url)
   if (repo?.owner !== owner) errors.push(`/id owner "${owner}" must equal the repository owner "${repo?.owner ?? '?'}"`)
   if (artifact.kind === 'github') errors.push(...githubArtifactProblems({ artifact, repositoryUrl: repository.url }))
+  errors.push(...releaseProblems(record as RegistryRecord))
+  return errors
+}
+
+/**
+ * Checks a record's older releases: each one installs the same package from the same place as the
+ * current pin, versions go down from the current pin, and none was approved after it.
+ */
+function releaseProblems({ artifact, reviewedAt, releases = [] }: RegistryRecord): Array<string> {
+  const errors: Array<string> = []
+  let newer = artifact.version
+  for (const [index, release] of releases.entries()) {
+    const at = `/releases/${index}`
+    const other = release.artifact
+    if (other.kind !== artifact.kind || other.package !== artifact.package)
+      errors.push(`${at}/artifact must pin ${artifact.package} from ${artifact.kind}, as the current pin does`)
+    else if (other.kind === 'github' && artifact.kind === 'github') {
+      if (other.owner !== artifact.owner || other.repo !== artifact.repo) errors.push(`${at}/artifact must come from ${artifact.owner}/${artifact.repo}`)
+      if (other.tag !== other.version && other.tag !== `v${other.version}`)
+        errors.push(`${at}/artifact/tag "${other.tag}" must be "v${other.version}" or "${other.version}"`)
+    }
+    if (compareVersions({ a: other.version, b: newer }) >= 0)
+      errors.push(`${at}/artifact/version ${other.version} must be lower than ${newer}; releases go newest first`)
+    if (release.reviewedAt > reviewedAt) errors.push(`${at}/reviewedAt must not be after the record's reviewedAt`)
+    newer = other.version
+  }
   return errors
 }
 
@@ -173,6 +199,46 @@ export function bumpRecord({
 }): RegistryRecord | null {
   if (compareVersions({ a: latest, b: record.artifact.version }) <= 0) return null
   return { ...record, artifact: { ...record.artifact, version: latest, ...pin }, reviewedAt: toTimestamp(now) }
+}
+
+/** Two releases with the same key declare the same Kubb and Node.js ranges. */
+export function compatibilityKey(compatibility: RegistryRelease['compatibility']): string {
+  return JSON.stringify([compatibility?.kubb ?? null, compatibility?.node ?? null])
+}
+
+/**
+ * The releases a bumped record keeps: the old pin goes first, then the older releases, and a release
+ * stays only when no newer one, the new pin included, declares the same `compatibility`. A client
+ * that can install the newer one never needs it, so the list holds at most one version per range.
+ */
+export function nextReleases({
+  record,
+  previous,
+  compatibility,
+}: {
+  /** The bumped record, which still holds the old releases. */
+  record: RegistryRecord
+  /** The old pin. */
+  previous: RegistryRelease
+  /** What the new pin's manifest declares. */
+  compatibility: RegistryRelease['compatibility']
+}): RegistryRecord {
+  const seen = new Set([compatibilityKey(compatibility)])
+  const releases = [previous, ...(record.releases ?? [])].filter((release) => {
+    const key = compatibilityKey(release.compatibility)
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  })
+  const { releases: _releases, ...rest } = record
+  return releases.length ? { ...rest, releases } : rest
+}
+
+/**
+ * The release a record's current pin becomes once a bump moves it, with the `compatibility` its manifest declares.
+ */
+export function releaseOf({ record, compatibility }: { record: RegistryRecord; compatibility: RegistryRelease['compatibility'] }): RegistryRelease {
+  return { artifact: record.artifact, reviewedAt: record.reviewedAt, ...(compatibility && { compatibility }) }
 }
 
 /**

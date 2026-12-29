@@ -9,7 +9,7 @@ import { DOCS_OVERVIEW_FILE, isDocsFile, overviewProblems, readDocs } from './do
 import { fetchGitHubFiles, resolveTagCommit } from './github.ts'
 import { githubPackageProblems } from './githubPackage.ts'
 import { npmHasPackage } from './npm.ts'
-import { registryTypeOf, validateManifest } from './records.ts'
+import { compatibilityKey, registryTypeOf, validateManifest } from './records.ts'
 import type { GitHubArtifact, RegistryRecord } from './types.ts'
 
 const MANIFEST_FILE = 'kubb-extension.json'
@@ -154,4 +154,27 @@ export async function checkArtifact({
     guides: docs.guides,
     problems: [...sizeProblems, ...problems, ...packageProblems, ...overviewIssues, ...docsIssues],
   }
+}
+
+/**
+ * Checks each older release of a record against its tarball or archive: the version exists, and
+ * its `kubb-extension.json` declares the `compatibility` the record stores. Clients choose a release
+ * by that field, so it must match what installs.
+ */
+export async function releaseCompatibilityProblems({ record, scope = 'registry' }: { record: RegistryRecord; scope?: string }): Promise<Array<string>> {
+  const checks = (record.releases ?? []).map(async ({ artifact, compatibility }) => {
+    const label = artifactLabel(artifact)
+    const read = await readArtifactFiles({ artifact, scope })
+    if (read.status === 'error') return [read.message]
+    const text = read.files.get(MANIFEST_FILE)
+    let declared: ExtensionManifest['compatibility']
+    try {
+      declared = text === undefined ? undefined : (JSON.parse(text) as ExtensionManifest).compatibility
+    } catch {
+      return [`${MANIFEST_FILE} of ${label} is not valid JSON`]
+    }
+    if (compatibilityKey(declared) === compatibilityKey(compatibility)) return []
+    return [`releases: ${label} declares compatibility ${JSON.stringify(declared ?? null)}, not ${JSON.stringify(compatibility ?? null)}`]
+  })
+  return (await Promise.all(checks)).flat()
 }

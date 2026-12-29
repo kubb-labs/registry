@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { applyListing, approveRecord, bumpRecord, recordDateProblems, registryTypeOf, validateManifest, validateRecord } from './records.ts'
+import {
+  applyListing,
+  approveRecord,
+  bumpRecord,
+  nextReleases,
+  recordDateProblems,
+  registryTypeOf,
+  releaseOf,
+  validateManifest,
+  validateRecord,
+} from './records.ts'
 import type { RegistryRecord } from './types.ts'
 
 const known = new Set(['validation', 'types'])
@@ -109,6 +119,84 @@ describe('validateRecord for a GitHub release', () => {
     ['a missing commit', { commit: undefined }],
   ])('rejects %s', (_label, artifact) => {
     expect(validate({}, artifact).length).toBeGreaterThan(0)
+  })
+})
+
+describe('validateRecord for releases', () => {
+  const release = (version: string, reviewedAt = '2026-10-01T00:00:00Z') => ({
+    artifact: { kind: 'npm' as const, package: '@kubb/plugin-zod', version },
+    reviewedAt,
+    compatibility: { kubb: '>=5.0.0' },
+  })
+  const validate = (releases: Array<unknown>) =>
+    validateRecord({ record: { ...record, releases }, relativePath: 'kubb-labs/plugin-zod.json', knownCategories: known })
+
+  it('accepts older versions of the same package, newest first', () => {
+    expect(validate([release('5.3.0'), release('4.9.1')])).toStrictEqual([])
+  })
+
+  it('rejects a release that is not older than the one before it', () => {
+    expect(validate([release('5.3.0'), release('5.3.0')])).toStrictEqual([
+      '/releases/1/artifact/version 5.3.0 must be lower than 5.3.0; releases go newest first',
+    ])
+    expect(validate([release('5.4.4')])).toStrictEqual(['/releases/0/artifact/version 5.4.4 must be lower than 5.4.4; releases go newest first'])
+  })
+
+  it('rejects a release of another package', () => {
+    expect(validate([{ ...release('5.3.0'), artifact: { kind: 'npm', package: '@kubb/plugin-ts', version: '5.3.0' } }])).toStrictEqual([
+      '/releases/0/artifact must pin @kubb/plugin-zod from npm, as the current pin does',
+    ])
+  })
+
+  it('rejects a release approved after the current pin', () => {
+    expect(validate([release('5.3.0', '2026-11-01T00:00:00Z')])).toStrictEqual(["/releases/0/reviewedAt must not be after the record's reviewedAt"])
+  })
+
+  it('rejects a GitHub release from another repository', () => {
+    const other = { ...githubRecord.artifact, version: '1.1.0', tag: 'v1.1.0', repo: 'fork' }
+    expect(
+      validateRecord({
+        record: { ...githubRecord, releases: [{ artifact: other, reviewedAt: '2026-10-01T00:00:00Z' }] },
+        relativePath: 'acme/kubb-plugin-x.json',
+        knownCategories: known,
+      }),
+    ).toStrictEqual(['/releases/0/artifact must come from acme/kubb-plugin-x'])
+  })
+
+  it.each([
+    ['an unknown compatibility key', { ...release('5.3.0'), compatibility: { deno: '>=2' } }],
+    ['a missing reviewedAt', { artifact: release('5.3.0').artifact }],
+  ])('rejects %s', (_label, invalid) => {
+    expect(validate([invalid]).length).toBeGreaterThan(0)
+  })
+})
+
+describe('nextReleases', () => {
+  const bumped = { ...record, artifact: { ...record.artifact, version: '5.5.0' }, reviewedAt: '2026-10-19T08:00:00Z' }
+  const previous = releaseOf({ record, compatibility: { kubb: '>=5.0.0' } })
+
+  it('keeps the old pin when the new version changes compatibility', () => {
+    expect(nextReleases({ record: bumped, previous, compatibility: { kubb: '>=5.45.0' } })).toStrictEqual({ ...bumped, releases: [previous] })
+  })
+
+  it('drops the old pin when the new version declares the same compatibility', () => {
+    expect(nextReleases({ record: bumped, previous, compatibility: { kubb: '>=5.0.0' } })).toStrictEqual(bumped)
+  })
+
+  it('keeps one release per range, the newest', () => {
+    const older = { artifact: { ...record.artifact, version: '5.1.0' }, reviewedAt: '2026-10-01T00:00:00Z', compatibility: { kubb: '>=5.0.0' } }
+    const oldest = { artifact: { ...record.artifact, version: '4.0.0' }, reviewedAt: '2026-09-01T00:00:00Z' }
+    expect(nextReleases({ record: { ...bumped, releases: [older, oldest] }, previous, compatibility: { kubb: '>=5.45.0' } })).toStrictEqual({
+      ...bumped,
+      releases: [previous, oldest],
+    })
+  })
+
+  it('treats a missing compatibility as its own range', () => {
+    const none = releaseOf({ record, compatibility: undefined })
+    expect(none).toStrictEqual({ artifact: record.artifact, reviewedAt: record.reviewedAt })
+    expect(nextReleases({ record: bumped, previous: none, compatibility: { kubb: '>=5.45.0' } }).releases).toStrictEqual([none])
+    expect(nextReleases({ record: bumped, previous: none, compatibility: undefined }).releases).toBeUndefined()
   })
 })
 

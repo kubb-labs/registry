@@ -49,7 +49,7 @@ Reviewers check the same list in [REVIEW.md](REVIEW.md).
 1. Within minutes, a bot comments with a link to the review pull request. If it reports a problem instead, fix it and edit the issue to run intake again.
 2. Checks on the pull request validate the record and docs, and load your extension with install scripts off.
 3. A maintainer reviews it against [REVIEW.md](REVIEW.md) and asks for changes in the pull request if needed.
-4. After the merge, the extension is listed. Each Monday, a bump pull request moves the pin to your newest version, which gets the same review.
+4. After the merge, the extension is listed. Each Monday, a bump pull request moves the pin to your newest version, which gets the same review. When the new version changes `compatibility`, the old version stays in `releases`, so projects on an older Kubb can still install it.
 
 ### From GitHub
 
@@ -90,6 +90,9 @@ A record lives at `extensions/<owner>/<slug>.json`, from the repository owner an
 | `reviewedAt`     | Reviewer | When the pinned version was approved.                                |
 | `categories`     | Reviewer | Slugs from [`categories.json`](categories.json), main first.         |
 | `listing`        | Reviewer | Optional `displayName`, `description`, `tags`, and `icon` overrides. |
+| `releases`       | Bot      | Older approved versions, newest first, for older Kubb versions.      |
+
+Each entry in `releases` holds an `artifact`, its `reviewedAt`, and the `compatibility` its manifest declares. The bump keeps one version per range: the newest. Reviewers don't edit it.
 
 A GitHub record pins a release tag and commit instead, as in the [protocol](PROTOCOL.md#get-baseindexjson). Timestamps are UTC to the second. Records owned by `kubb-labs` are `official`, all others `community`. See the [record schema](schemas/registry-record.json).
 
@@ -105,7 +108,7 @@ pnpm validate --online --changed --base origin/main  # changed records, against 
 
 Offline, it checks each record against its schema, path, and `categories.json`, and that no two records share a package. With `--changed`, it also checks that `submittedAt` and `publishedAt` did not move.
 
-Online, it checks that the pinned version exists and that its manifest and docs match the [manifest schema](https://github.com/kubb-labs/kubb/blob/main/packages/core/schemas/kubb-extension.json) and [Extension docs](https://kubb.dev/docs/5.x/reference/kit/extension-docs). For a GitHub release, it also checks the [From GitHub](#from-github) rules, that the tag still points to the commit, and that npm does not list the name.
+Online, it checks that the pinned version exists and that its manifest and docs match the [manifest schema](https://github.com/kubb-labs/kubb/blob/main/packages/core/schemas/kubb-extension.json) and [Extension docs](https://kubb.dev/docs/5.x/reference/kit/extension-docs). It also checks that each version in `releases` declares the `compatibility` the record stores. For a GitHub release, it also checks the [From GitHub](#from-github) rules, that the tag still points to the commit, and that npm does not list the name.
 
 `pnpm validate` only reads tarballs. The Load changed extensions job in the Validate workflow runs each changed extension, with no token and install scripts off. Set `GITHUB_TOKEN` to raise GitHub's limit of 60 requests an hour.
 
