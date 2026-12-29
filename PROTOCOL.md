@@ -1,9 +1,9 @@
 # Registry protocol
 
-The contract between a Kubb extension registry and its clients: the Kubb CLI, Kubb Studio, and kubb.dev. A registry is static JSON under a base URL, so anyone can host one.
+The contract between the Kubb extension registry and its clients: the Kubb CLI, Kubb Studio, and kubb.dev. The registry is static JSON under a base URL.
 
 > [!TIP]
-> The default base URL is `https://kubb.dev/registry`. Point the CLI at another registry with `KUBB_REGISTRY=<base URL>`.
+> The base URL is `https://kubb.dev/registry`.
 
 ## Serving rules
 
@@ -81,10 +81,3 @@ Validation reports raw HTML, `<!--@include`, twoslash code fences, and other com
 ## `GET <base>/categories.json`
 
 The categories records may use: `Array<{ slug: string; label: string; description: string }>`.
-
-## Host your own registry
-
-1. Fork this repository.
-2. Replace `extensions/` with your own records.
-3. Run `pnpm build`.
-4. Serve `dist/` from any static host, following the serving rules above.
