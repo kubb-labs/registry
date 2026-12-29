@@ -2,7 +2,7 @@
   "name": "@kubb/registry",
   "version": "0.0.0",
   "private": true,
-  "description": "The Kubb extension registry: reviewed, pinned plugins, adapters, and parsers, published as static JSON for kubb.dev, Kubb Studio, and the Kubb CLI.",
+  "description": "The Kubb extension registry: reviewed, pinned plugins and adapters, published as static JSON for kubb.dev, Kubb Studio, and the Kubb CLI.",
   "keywords": [
     "extensions",
     "kubb",
