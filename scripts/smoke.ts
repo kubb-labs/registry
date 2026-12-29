@@ -7,7 +7,7 @@
  *
  * Usage: node scripts/smoke.ts --id <owner>/<slug>
  */
-import { execFileSync } from 'node:child_process'
+import { spawnSync } from 'node:child_process'
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -30,7 +30,28 @@ const spec =
 
 const dir = mkdtempSync(join(tmpdir(), 'smoke-'))
 writeFileSync(join(dir, 'package.json'), '{ "private": true }\n')
-execFileSync('npm', ['install', '--ignore-scripts', '--no-audit', '--no-fund', spec], { cwd: dir, stdio: 'inherit' })
+/** Runs `npm install` with install scripts off, prints its output, and returns its exit status and error output. */
+function install(flags: Array<string>): { status: number | null; stderr: string } {
+  const result = spawnSync('npm', ['install', '--ignore-scripts', '--no-audit', '--no-fund', ...flags, spec], {
+    cwd: dir,
+    stdio: ['ignore', 'inherit', 'pipe'],
+    encoding: 'utf8',
+  })
+  process.stderr.write(result.stderr)
+  return { status: result.status, stderr: result.stderr }
+}
+
+let installed = install([])
+// In an empty folder npm can pick a peer version that no real project would, such as Vue 2 for an
+// optional peer of a Vue 3 plugin. Peers are the project's choice, so retry once without them.
+if (installed.status !== 0 && installed.stderr.includes('ERESOLVE')) {
+  console.log(`${artifact.package}: npm could not resolve the peer dependencies in an empty project, retrying with --legacy-peer-deps`)
+  installed = install(['--legacy-peer-deps'])
+}
+if (installed.status !== 0) {
+  console.error(`${artifact.package}: npm install failed`)
+  process.exit(1)
+}
 
 const manifestPath = join(dir, 'node_modules', artifact.package, 'kubb-extension.json')
 // Official versions from before manifests have none. Validate reports a missing community manifest.
