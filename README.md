@@ -28,7 +28,19 @@ Reviewers check the same list in [REVIEW.md](REVIEW.md).
 
 [Publish a plugin](https://kubb.dev/docs/5.x/how-to/publish-a-plugin) shows each file with a minimal example.
 
-### Submit
+### Submit with a topic
+
+Add the `kubb-extension` topic to your public GitHub repository:
+
+```bash
+gh repo edit --add-topic kubb-extension
+```
+
+Each day, the registry opens one review pull request for a tagged folder that holds `kubb-extension.json` and `package.json` and is not listed yet. A monorepo's other packages follow on the next days.
+
+Only a repository admin can set a topic, so the repository owner is the submitter. Forks and archived repositories are skipped. The reviewer adds categories. A discovered extension that a maintainer closed without merging is not opened again: submit an issue to try again.
+
+### Submit with an issue
 
 1. Open a [submission issue](https://github.com/kubb-labs/registry/issues/new?template=submit-extension.yml).
 2. In **Source**, enter one of these:
@@ -46,7 +58,7 @@ Reviewers check the same list in [REVIEW.md](REVIEW.md).
 
 ### What happens next
 
-1. Within minutes, a bot comments with a link to the review pull request. If it reports a problem instead, fix it and edit the issue to run intake again.
+1. Within minutes of an issue, or by the next day for a topic, the review pull request opens. For an issue, a bot comments with its link, or with the problem to fix before you edit the issue to run intake again. A topic that fails intake is tried again each day.
 2. Checks on the pull request validate the record and docs, and load your extension with install scripts off.
 3. A maintainer reviews it against [REVIEW.md](REVIEW.md) and asks for changes in the pull request if needed.
 4. After the merge, the extension is listed. Each Monday, a bump pull request moves the pin to your newest version, which gets the same review.
@@ -114,13 +126,14 @@ Online, it checks that the pinned version exists and that its manifest and docs 
 
 ## Workflows
 
-| Workflow                                   | Runs on                                | Does                                                         |
-| ------------------------------------------ | -------------------------------------- | ------------------------------------------------------------ |
-| [Submit](.github/workflows/submit.yml)     | A `submission` or `submit:` issue      | Writes the record and opens the review pull request.         |
-| [Validate](.github/workflows/validate.yml) | Pull requests, pushes, other workflows | Checks code and records, and loads changed extensions.       |
-| [Approve](.github/workflows/approve.yml)   | An approving review                    | Stamps the approved records.                                 |
-| [Bump](.github/workflows/bump.yml)         | Mondays, plugins releases              | Opens a pull request that moves pins to the newest versions. |
-| [Deploy](.github/workflows/deploy.yml)     | Pushes to `main`, daily                | Publishes to GitHub Pages.                                   |
+| Workflow                                   | Runs on                                | Does                                                              |
+| ------------------------------------------ | -------------------------------------- | ----------------------------------------------------------------- |
+| [Submit](.github/workflows/submit.yml)     | A `submission` or `submit:` issue      | Writes the record and opens the review pull request.              |
+| [Discover](.github/workflows/discover.yml) | Daily                                  | Runs intake for new repositories with the `kubb-extension` topic. |
+| [Validate](.github/workflows/validate.yml) | Pull requests, pushes, other workflows | Checks code and records, and loads changed extensions.            |
+| [Approve](.github/workflows/approve.yml)   | An approving review                    | Stamps the approved records.                                      |
+| [Bump](.github/workflows/bump.yml)         | Mondays, plugins releases              | Opens a pull request that moves pins to the newest versions.      |
+| [Deploy](.github/workflows/deploy.yml)     | Pushes to `main`, daily                | Publishes to GitHub Pages.                                        |
 
 ## Development
 
