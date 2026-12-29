@@ -8,29 +8,6 @@ import type { RegistryRecord } from './types.ts'
 
 const dates = { submittedAt: '2026-10-12T20:00:00Z', submittedBy: 'acme', publishedAt: '2026-10-12T20:00:00Z', reviewedAt: '2026-10-12T20:00:00Z' }
 
-const community: RegistryRecord = {
-  id: 'acme/kubb-plugin-x',
-  artifact: { kind: 'npm', package: '@acme/kubb-plugin-x', version: '1.2.0' },
-  repository: { url: 'https://github.com/acme/kubb-plugins/tree/main/packages/x' },
-  categories: ['validation'],
-  listing: { description: 'Generates X from the reviewer.' },
-  ...dates,
-}
-
-const official: RegistryRecord = {
-  id: 'kubb-labs/plugin-old',
-  artifact: { kind: 'npm', package: '@kubb/plugin-old', version: '5.0.0' },
-  repository: { url: 'https://github.com/kubb-labs/plugins/tree/main/packages/plugin-old' },
-  ...dates,
-}
-
-const withDocs: RegistryRecord = {
-  id: 'acme/kubb-plugin-y',
-  artifact: { kind: 'npm', package: '@acme/kubb-plugin-y', version: '2.0.0' },
-  repository: { url: 'https://github.com/acme/kubb-plugins/tree/main/packages/y' },
-  ...dates,
-}
-
 const commit = '0123456789abcdef0123456789abcdef01234567'
 
 const fromGitHub: RegistryRecord = {
@@ -102,6 +79,35 @@ const routes = new Map<string, unknown>([
   ['https://api.github.com/repos/acme/kubb-plugin-z', { stargazers_count: 3 }],
 ])
 
+/** The integrity the stubbed npm lists for `pkg@version`. */
+function integrityOf(pkg: string, version: string): string {
+  const packument = routes.get(`https://registry.npmjs.org/${pkg}`) as { versions: Record<string, { dist: { integrity: string } }> }
+  return packument.versions[version]!.dist.integrity
+}
+
+const community: RegistryRecord = {
+  id: 'acme/kubb-plugin-x',
+  artifact: { kind: 'npm', package: '@acme/kubb-plugin-x', version: '1.2.0', integrity: integrityOf('@acme/kubb-plugin-x', '1.2.0') },
+  repository: { url: 'https://github.com/acme/kubb-plugins/tree/main/packages/x' },
+  categories: ['validation'],
+  listing: { description: 'Generates X from the reviewer.' },
+  ...dates,
+}
+
+const official: RegistryRecord = {
+  id: 'kubb-labs/plugin-old',
+  artifact: { kind: 'npm', package: '@kubb/plugin-old', version: '5.0.0', integrity: integrityOf('@kubb/plugin-old', '5.0.0') },
+  repository: { url: 'https://github.com/kubb-labs/plugins/tree/main/packages/plugin-old' },
+  ...dates,
+}
+
+const withDocs: RegistryRecord = {
+  id: 'acme/kubb-plugin-y',
+  artifact: { kind: 'npm', package: '@acme/kubb-plugin-y', version: '2.0.0', integrity: integrityOf('@acme/kubb-plugin-y', '2.0.0') },
+  repository: { url: 'https://github.com/acme/kubb-plugins/tree/main/packages/y' },
+  ...dates,
+}
+
 afterEach(() => {
   vi.unstubAllGlobals()
   vi.restoreAllMocks()
@@ -169,6 +175,25 @@ describe('buildRegistry', () => {
     ])
     expect(warnings.mock.calls.flat().join('\n')).toContain(
       'acme/kubb-plugin-y: docs/guides/retries.md of @acme/kubb-plugin-y@2.0.0: the first line is not a "# Title" heading',
+    )
+  })
+
+  it('warns when npm serves a tarball with another integrity than the pin', async () => {
+    vi.spyOn(console, 'log').mockImplementation(() => {})
+    const warnings = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    stubFetch(routes)
+    const pinned = `sha512-${Buffer.alloc(64).toString('base64')}`
+
+    await buildRegistry([
+      {
+        record: { ...community, artifact: { kind: 'npm', package: '@acme/kubb-plugin-x', version: '1.2.0', integrity: pinned } },
+        path: 'acme/kubb-plugin-x.json',
+        registryOverview: null,
+      },
+    ])
+
+    expect(warnings.mock.calls.flat().join('\n')).toContain(
+      `@acme/kubb-plugin-x@1.2.0: npm serves a tarball with integrity ${integrityOf('@acme/kubb-plugin-x', '1.2.0')}, not the pinned ${pinned}`,
     )
   })
 

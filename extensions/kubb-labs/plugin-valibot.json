@@ -4,7 +4,8 @@
   "artifact": {
     "kind": "npm",
     "package": "@kubb/plugin-valibot",
-    "version": "0.4.17"
+    "version": "0.4.17",
+    "integrity": "sha512-2dgFB/z9JFM1r0XurmMSGgS1BflInkBuf2dM/9Lu3SwWdidtT7GH7vHd8RuAeCW79MVcPL2r1fw6ZtjlxQz5VA=="
   },
   "repository": {
     "url": "https://github.com/kubb-labs/plugins/tree/main/packages/plugin-valibot"

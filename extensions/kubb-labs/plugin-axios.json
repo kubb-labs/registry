@@ -4,7 +4,8 @@
   "artifact": {
     "kind": "npm",
     "package": "@kubb/plugin-axios",
-    "version": "6.10.1"
+    "version": "6.10.1",
+    "integrity": "sha512-OB2N3VEwyZ2Xpc0slvfdqdr7zSZO3VaQUnBKesMaBySdzjz7lJw0G4HgfxUV3M7tuKUfMZveZda8sL0ev6g0jQ=="
   },
   "repository": {
     "url": "https://github.com/kubb-labs/plugins/tree/main/packages/plugin-axios"

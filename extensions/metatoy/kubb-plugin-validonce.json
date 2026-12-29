@@ -4,7 +4,8 @@
   "artifact": {
     "kind": "npm",
     "package": "kubb-plugin-validonce",
-    "version": "0.7.1"
+    "version": "0.7.1",
+    "integrity": "sha512-/hlXzkgVj3u6kO75YdJYE0d4KtrsLBE9rOIIs+j5uL5xmOaYonWcpaYMz8SAQNK/D85rCRepTWYoYK80cWsUlQ=="
   },
   "repository": {
     "url": "https://github.com/metatoy/validonce/tree/HEAD/kubb-plugin"

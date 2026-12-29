@@ -31,11 +31,11 @@ type RegistryEntry = {
 }
 
 type RegistryArtifact =
-  | { kind: 'npm'; package: string; version: string }
+  | { kind: 'npm'; package: string; version: string; integrity: string } // integrity: 'sha512-<base64>' of the reviewed tarball
   | { kind: 'github'; package: string; version: string; owner: string; repo: string; tag: string; commit: string }
 ```
 
-- Install an `npm` artifact as `<package>@<version>`.
+- Install an `npm` artifact as `<package>@<version>`. Before you install, check that the package registry the project uses lists the same `integrity` for that version, and refuse to install on a mismatch. The package manager then checks the tarball against that hash. An older registry leaves `integrity` out: install without the check.
 - Install a `github` artifact as `github:<owner>/<repo>#<commit>`, never by its tag. `package` is the `name` in the root `package.json`, and `version` is the release that `tag` names.
 - Skip an entry whose `artifact.kind` you do not know, ignore unknown keys, and reject an index whose `version` is not `1`.
 - `manifest` is `kubb-extension.json` ([schema](https://github.com/kubb-labs/kubb/blob/main/packages/core/schemas/kubb-extension.json), with types in `@kubb/core`). `manifest.kind` always equals `kind`.

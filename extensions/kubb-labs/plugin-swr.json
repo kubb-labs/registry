@@ -4,7 +4,8 @@
   "artifact": {
     "kind": "npm",
     "package": "@kubb/plugin-swr",
-    "version": "5.12.14"
+    "version": "5.12.14",
+    "integrity": "sha512-bI0uIet1uLhxPAgDdOXrg2Oxw+zQuViOrpDfZg4y0SaDabdbkMQufMXskNqREB2p/FqalVLpiGPNraOGr7sN5A=="
   },
   "repository": {
     "url": "https://github.com/kubb-labs/plugins/tree/main/packages/plugin-swr"

@@ -4,7 +4,8 @@
   "artifact": {
     "kind": "npm",
     "package": "@kubb/plugin-react-query",
-    "version": "5.14.14"
+    "version": "5.14.14",
+    "integrity": "sha512-+3oGhUuEfNM2/owBLViKWsaIw6Sk4PyWog32QU3t7sDYxxbQnGpJ5zs+YnHuF1FJvoYE/sMnpq5k5ZQt11jTGg=="
   },
   "repository": {
     "url": "https://github.com/kubb-labs/plugins/tree/main/packages/plugin-react-query"

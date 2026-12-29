@@ -4,7 +4,8 @@
   "artifact": {
     "kind": "npm",
     "package": "@kubb/plugin-client",
-    "version": "6.9.2"
+    "version": "6.9.2",
+    "integrity": "sha512-07/pQePAPs+3pVv4GirirzlnRj9eS75Shw+vFJytYj1MCbY7GOvxU85KQrvRr+9obFrY+R71vpkxVSSuiLxeJA=="
   },
   "repository": {
     "url": "https://github.com/kubb-labs/plugins/tree/main/packages/plugin-client"

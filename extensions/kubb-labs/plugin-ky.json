@@ -4,7 +4,8 @@
   "artifact": {
     "kind": "npm",
     "package": "@kubb/plugin-ky",
-    "version": "0.9.1"
+    "version": "0.9.1",
+    "integrity": "sha512-0uzu6erugOSyeYzzhCJPiEvJGHsL+Y1eROhDXa9fF7k97TxoK+uNB8R2Z6Fd3FlWbHIWqgmZI67gXvi/GVD6rA=="
   },
   "repository": {
     "url": "https://github.com/kubb-labs/plugins/tree/main/packages/plugin-ky"

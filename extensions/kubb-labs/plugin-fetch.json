@@ -4,7 +4,8 @@
   "artifact": {
     "kind": "npm",
     "package": "@kubb/plugin-fetch",
-    "version": "6.10.1"
+    "version": "6.10.1",
+    "integrity": "sha512-g6kZR6xCfjbLtYgQbbjYTDAGAhOsYonQb8XKWyHFwA3XWUd0iq452OW3WSvISdDvdfqPWAk0ZlfkzHs07U3FvQ=="
   },
   "repository": {
     "url": "https://github.com/kubb-labs/plugins/tree/main/packages/plugin-fetch"

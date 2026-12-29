@@ -1,7 +1,7 @@
 /**
  * Checks a record against its pinned version, without running any of its code: the version exists,
- * and `kubb-extension.json` and the docs are read from the verified npm tarball, or from the archive
- * of a GitHub release's commit.
+ * an npm tarball has the pinned integrity, and `kubb-extension.json` and the docs are read from the
+ * verified npm tarball, or from the archive of a GitHub release's commit.
  */
 import { fetchPackageFiles, MAX_FILE_BYTES } from './npmTarball.ts'
 import type { ExtensionManifest, RegistryArtifact, RegistryGuide } from '@kubb/core'
@@ -131,6 +131,11 @@ export async function checkArtifact({
   const read = await readArtifactFiles({ artifact, scope })
   if (read.status === 'error') return { manifest: null, authorOverview: null, options: null, guides: [], problems: [read.message] }
 
+  // The bytes matched npm's hash, so a different pinned hash means npm now serves another tarball.
+  const integrityProblems =
+    artifact.kind === 'npm' && 'integrity' in read && read.integrity !== artifact.integrity
+      ? [`${label}: npm serves a tarball with integrity ${read.integrity}, not the pinned ${artifact.integrity}`]
+      : []
   const sizeProblems = read.tooLarge.map((path) => `${path} of ${label} is larger than ${MAX_FILE_BYTES / 1024} KiB, so it was not read`)
   const { manifest, problems } = readManifest({ record, label, text: read.files.get(MANIFEST_FILE) })
   const packageProblems = artifact.kind === 'github' ? await githubProblems({ artifact, files: read.files, paths: read.paths, verifyPin, scope }) : []
@@ -152,6 +157,6 @@ export async function checkArtifact({
     authorOverview,
     options: docs.options,
     guides: docs.guides,
-    problems: [...sizeProblems, ...problems, ...packageProblems, ...overviewIssues, ...docsIssues],
+    problems: [...integrityProblems, ...sizeProblems, ...problems, ...packageProblems, ...overviewIssues, ...docsIssues],
   }
 }

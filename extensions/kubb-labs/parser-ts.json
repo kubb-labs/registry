@@ -4,7 +4,8 @@
   "artifact": {
     "kind": "npm",
     "package": "@kubb/parser-ts",
-    "version": "5.45.0"
+    "version": "5.45.0",
+    "integrity": "sha512-VGN4VbAyV83Mip4z8r4GH0164YOUMAWF/cWGaKfcO1NFIb4Sfwms2ssOmUU1Z+Sx1J+zlEwLPxOfy5VtvqIASA=="
   },
   "repository": {
     "url": "https://github.com/kubb-labs/kubb/tree/main/packages/parser-ts"

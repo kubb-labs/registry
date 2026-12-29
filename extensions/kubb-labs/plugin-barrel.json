@@ -4,7 +4,8 @@
   "artifact": {
     "kind": "npm",
     "package": "@kubb/plugin-barrel",
-    "version": "5.45.0"
+    "version": "5.45.0",
+    "integrity": "sha512-gkx5fGvam6fIrInbUVPGIQsf7ssWlQp702UgKd66jPo919R0EyeLzQhemOXptjAj2EXoDgv3a2M8Vl26hN907g=="
   },
   "repository": {
     "url": "https://github.com/kubb-labs/kubb/tree/main/packages/plugin-barrel"

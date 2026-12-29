@@ -4,7 +4,8 @@
   "artifact": {
     "kind": "npm",
     "package": "kubb-plugin-playwright",
-    "version": "1.0.1"
+    "version": "1.0.1",
+    "integrity": "sha512-Zm2gFoojq+kcBOQdega2Ng1492YWLslNOlGrt4yXAQVOeL/h3v/G26wGwURO2SwAjkt6Pbp3Oma7wJlkfQN00A=="
   },
   "repository": {
     "url": "https://github.com/Ericlm/kubb-plugin-playwright"
