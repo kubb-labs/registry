@@ -89,9 +89,9 @@ export function validateRecord({
 
 /**
  * Checks a record's older releases: each one installs the same package from the same place as the
- * current pin, versions go down from the current pin, and none was approved after it.
+ * current pin, and versions go down from the current pin.
  */
-function releaseProblems({ artifact, reviewedAt, releases = [] }: RegistryRecord): Array<string> {
+function releaseProblems({ artifact, releases = [] }: RegistryRecord): Array<string> {
   const errors: Array<string> = []
   let newer = artifact.version
   for (const [index, release] of releases.entries()) {
@@ -106,7 +106,6 @@ function releaseProblems({ artifact, reviewedAt, releases = [] }: RegistryRecord
     }
     if (compareVersions({ a: other.version, b: newer }) >= 0)
       errors.push(`${at}/artifact/version ${other.version} must be lower than ${newer}; releases go newest first`)
-    if (release.reviewedAt > reviewedAt) errors.push(`${at}/reviewedAt must not be after the record's reviewedAt`)
     newer = other.version
   }
   return errors
@@ -231,7 +230,7 @@ export function nextReleases({
  * The release a record's current pin becomes once a bump moves it, with the `compatibility` its manifest declares.
  */
 export function releaseOf({ record, compatibility }: { record: RegistryRecord; compatibility: RegistryRelease['compatibility'] }): RegistryRelease {
-  return { artifact: record.artifact, reviewedAt: record.reviewedAt, ...(compatibility && { compatibility }) }
+  return { artifact: record.artifact, ...(compatibility && { compatibility }) }
 }
 
 /**

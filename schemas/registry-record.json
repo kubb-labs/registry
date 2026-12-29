@@ -116,11 +116,10 @@
     },
     "release": {
       "type": "object",
-      "required": ["artifact", "reviewedAt"],
+      "required": ["artifact"],
       "additionalProperties": false,
       "properties": {
         "artifact": { "oneOf": [{ "$ref": "#/definitions/npmArtifact" }, { "$ref": "#/definitions/githubArtifact" }] },
-        "reviewedAt": { "$ref": "#/definitions/timestamp", "description": "When this version was approved." },
         "compatibility": {
           "type": "object",
           "additionalProperties": false,

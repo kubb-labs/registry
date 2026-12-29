@@ -33,7 +33,6 @@ type RegistryEntry = {
 
 type RegistryRelease = {
   artifact: RegistryArtifact
-  reviewedAt: string
   compatibility?: { kubb?: string; node?: string } // what that version's kubb-extension.json declares
 }
 

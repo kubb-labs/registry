@@ -23,7 +23,6 @@
         "package": "@kubb/plugin-barrel",
         "version": "5.44.0"
       },
-      "reviewedAt": "2026-12-28T16:37:35Z",
       "compatibility": {
         "kubb": ">=5.8.3",
         "node": ">=22.22"
@@ -35,7 +34,6 @@
         "package": "@kubb/plugin-barrel",
         "version": "5.42.0"
       },
-      "reviewedAt": "2026-12-21T15:17:35Z",
       "compatibility": {
         "kubb": ">=5.8.3",
         "node": ">=22.22"

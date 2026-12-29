@@ -25,12 +25,12 @@ export type RegistryRecord = {
 }
 
 /**
- * One approved version: its pin, when it was approved, and the `compatibility` its manifest declares.
+ * One approved version: its pin and the `compatibility` its manifest declares. Only a reviewed pin
+ * becomes a release, so it needs no review date of its own.
  * A client installs the newest release whose ranges fit its Kubb and Node.js versions.
  */
 export type RegistryRelease = {
   artifact: RegistryArtifact
-  reviewedAt: string
   compatibility?: ExtensionManifest['compatibility']
 }
 

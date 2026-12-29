@@ -23,7 +23,6 @@
         "package": "@kubb/plugin-mcp",
         "version": "5.9.13"
       },
-      "reviewedAt": "2026-12-15T01:40:40Z",
       "compatibility": {
         "kubb": ">=5.27.1",
         "node": ">=22.22"
@@ -35,7 +34,6 @@
         "package": "@kubb/plugin-mcp",
         "version": "5.9.5"
       },
-      "reviewedAt": "2026-11-30T19:10:51Z",
       "compatibility": {
         "kubb": ">=5.19.0",
         "node": ">=22.22"

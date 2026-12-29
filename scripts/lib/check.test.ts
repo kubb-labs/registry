@@ -26,7 +26,7 @@ const record: RegistryRecord = {
   reviewedAt: '2026-10-12T20:00:00Z',
 }
 
-const release = { artifact: { kind: 'npm' as const, package: '@acme/kubb-plugin-x', version: '1.0.0' }, reviewedAt: '2026-10-01T00:00:00Z' }
+const release = { artifact: { kind: 'npm' as const, package: '@acme/kubb-plugin-x', version: '1.0.0' } }
 
 afterEach(() => {
   vi.unstubAllGlobals()

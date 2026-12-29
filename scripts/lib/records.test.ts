@@ -123,9 +123,8 @@ describe('validateRecord for a GitHub release', () => {
 })
 
 describe('validateRecord for releases', () => {
-  const release = (version: string, reviewedAt = '2026-10-01T00:00:00Z') => ({
+  const release = (version: string) => ({
     artifact: { kind: 'npm' as const, package: '@kubb/plugin-zod', version },
-    reviewedAt,
     compatibility: { kubb: '>=5.0.0' },
   })
   const validate = (releases: Array<unknown>) =>
@@ -152,15 +151,11 @@ describe('validateRecord for releases', () => {
     ])
   })
 
-  it('rejects a release approved after the current pin', () => {
-    expect(validate([release('5.3.0', '2026-11-01T00:00:00Z')])).toStrictEqual(["/releases/0/reviewedAt must not be after the record's reviewedAt"])
-  })
-
   it('rejects a GitHub release from another repository', () => {
     const other = { ...githubRecord.artifact, version: '1.1.0', tag: 'v1.1.0', repo: 'fork' }
     expect(
       validateRecord({
-        record: { ...githubRecord, releases: [{ artifact: other, reviewedAt: '2026-10-01T00:00:00Z' }] },
+        record: { ...githubRecord, releases: [{ artifact: other }] },
         relativePath: 'acme/kubb-plugin-x.json',
         knownCategories: known,
       }),
@@ -169,7 +164,7 @@ describe('validateRecord for releases', () => {
 
   it.each([
     ['an unknown compatibility key', { ...release('5.3.0'), compatibility: { deno: '>=2' } }],
-    ['a missing reviewedAt', { artifact: release('5.3.0').artifact }],
+    ['a reviewedAt', { ...release('5.3.0'), reviewedAt: '2026-10-01T00:00:00Z' }],
   ])('rejects %s', (_label, invalid) => {
     expect(validate([invalid]).length).toBeGreaterThan(0)
   })
@@ -178,7 +173,7 @@ describe('validateRecord for releases', () => {
 describe('nextReleases', () => {
   const bumped = { ...record, artifact: { ...record.artifact, version: '5.5.0' }, reviewedAt: '2026-10-19T08:00:00Z' }
   const previous = releaseOf({ record, compatibility: { kubb: '>=5.0.0' } })
-  const older = (version: string) => ({ artifact: { ...record.artifact, version }, reviewedAt: '2026-10-01T00:00:00Z' })
+  const older = (version: string) => ({ artifact: { ...record.artifact, version } })
 
   it('moves the old pin into releases', () => {
     expect(nextReleases({ record: bumped, previous })).toStrictEqual({ ...bumped, releases: [previous] })
@@ -189,7 +184,7 @@ describe('nextReleases', () => {
   })
 
   it('leaves out a missing compatibility instead of writing undefined', () => {
-    expect(releaseOf({ record, compatibility: undefined })).toStrictEqual({ artifact: record.artifact, reviewedAt: record.reviewedAt })
+    expect(releaseOf({ record, compatibility: undefined })).toStrictEqual({ artifact: record.artifact })
   })
 })
 

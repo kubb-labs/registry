@@ -92,7 +92,7 @@ A record lives at `extensions/<owner>/<slug>.json`, from the repository owner an
 | `listing`        | Reviewer | Optional `displayName`, `description`, `tags`, and `icon` overrides. |
 | `releases`       | Bot      | Older approved versions, newest first, for older Kubb versions.      |
 
-Each entry in `releases` holds an `artifact`, its `reviewedAt`, and the `compatibility` its manifest declares. The bump keeps the last two approved versions. A version without a manifest is left out, since its compatibility is unknown. Reviewers don't edit it.
+Each entry in `releases` holds an `artifact` and the `compatibility` its manifest declares. The bump keeps the last two approved versions. A version without a manifest is left out, since its compatibility is unknown. Reviewers don't edit it.
 
 A GitHub record pins a release tag and commit instead, as in the [protocol](PROTOCOL.md#get-baseindexjson). Timestamps are UTC to the second. Records owned by `kubb-labs` are `official`, all others `community`. See the [record schema](schemas/registry-record.json).
 
