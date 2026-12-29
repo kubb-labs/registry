@@ -1,5 +1,5 @@
 name: Submit an extension
-description: List a Kubb plugin, adapter, or parser in the Kubb extension registry.
+description: List a Kubb plugin or adapter in the Kubb extension registry.
 title: 'submit: '
 labels: ['submission']
 body:
