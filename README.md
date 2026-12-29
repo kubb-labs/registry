@@ -36,9 +36,19 @@ Add the `kubb-extension` topic to your public GitHub repository:
 gh repo edit --add-topic kubb-extension
 ```
 
-Each day, the registry opens one review pull request for a tagged folder that holds `kubb-extension.json` and `package.json` and is not listed yet. A monorepo's other packages follow on the next days.
+Every 30 minutes, the registry lists each tagged folder that holds `kubb-extension.json` and `package.json` and is not listed yet, with no pull request. A version is listed only when its manifest and docs pass validation and it loads with install scripts off. One that fails is tried again on the next run.
 
-Only a repository admin can set a topic, so the repository owner is the submitter. Forks and archived repositories are skipped. The reviewer adds categories. A discovered extension that a maintainer closed without merging is not opened again: submit an issue to try again.
+Only a repository admin can set a topic, so the repository owner is the submitter. Forks and archived repositories are skipped. A discovered record has no categories until a maintainer adds them.
+
+### Remove an extension
+
+Add its id and the reason to [`blocked.json`](blocked.json) in a pull request:
+
+```json
+[{ "id": "acme/kubb-plugin-graphql", "reason": "Ships a crypto miner." }]
+```
+
+After the merge, the next deploy leaves it out of the index. Discovery, intake, and the bump skip it, and its record stays in `extensions/` as history.
 
 ### Submit with an issue
 
@@ -58,7 +68,7 @@ Only a repository admin can set a topic, so the repository owner is the submitte
 
 ### What happens next
 
-1. Within minutes of an issue, or by the next day for a topic, the review pull request opens. For an issue, a bot comments with its link, or with the problem to fix before you edit the issue to run intake again. A topic that fails intake is tried again each day.
+1. Within minutes of an issue, the review pull request opens. A bot comments with its link, or with the problem to fix before you edit the issue to run intake again.
 2. Checks on the pull request validate the record and docs, and load your extension with install scripts off.
 3. A maintainer reviews it against [REVIEW.md](REVIEW.md) and asks for changes in the pull request if needed.
 4. After the merge, the extension is listed. Each Monday, a bump pull request moves the pin to your newest version, which gets the same review. The old version moves into `releases`, which keeps the last two approved versions, so projects on an older Kubb can still install one.
@@ -137,7 +147,7 @@ Online, it checks that the pinned version exists, that npm still serves the tarb
 | Workflow                                   | Runs on                                | Does                                                              |
 | ------------------------------------------ | -------------------------------------- | ----------------------------------------------------------------- |
 | [Submit](.github/workflows/submit.yml)     | A `submission` or `submit:` issue      | Writes the record and opens the review pull request.              |
-| [Discover](.github/workflows/discover.yml) | Daily                                  | Runs intake for new repositories with the `kubb-extension` topic. |
+| [Discover](.github/workflows/discover.yml) | Every 30 minutes                       | Lists new repositories with the `kubb-extension` topic on `main`. |
 | [Validate](.github/workflows/validate.yml) | Pull requests, pushes, other workflows | Checks code and records, and loads changed extensions.            |
 | [Approve](.github/workflows/approve.yml)   | An approving review                    | Stamps the approved records.                                      |
 | [Bump](.github/workflows/bump.yml)         | Mondays, plugins releases              | Opens a pull request that moves pins to the newest versions.      |

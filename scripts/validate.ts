@@ -2,7 +2,7 @@
  * Validates the registry. Never installs, imports, or runs an extension.
  *
  * Offline, every record: the schema, the id against the path, known categories, one record per
- * package, and the registry overviews. With `--changed`, the dates of records changed since the
+ * package, the registry overviews, and `blocked.json`. With `--changed`, the dates of records changed since the
  * merge base with `--base` (default `origin/main`): `submittedAt` and `publishedAt` never change.
  *
  * Online (`--online`), the changed records or every record: the pinned version exists, and the
@@ -14,6 +14,7 @@
  * Usage: node scripts/validate.ts [--online] [--changed] [--base <ref>]
  */
 import { parseArgs } from 'node:util'
+import { loadBlocked } from './lib/blocked.ts'
 import { changedRecords, recordAt } from './lib/changes.ts'
 import { checkArtifact, releaseCompatibilityProblems } from './lib/check.ts'
 import { type LoadedRecord, loadRecords } from './lib/load.ts'
@@ -30,6 +31,7 @@ function fail(problems: Array<string>): never {
 let records: Array<LoadedRecord>
 try {
   records = loadRecords()
+  loadBlocked()
 } catch (err) {
   fail([(err as Error).message])
 }

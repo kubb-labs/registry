@@ -5,13 +5,15 @@
  * the record's categories and listing are applied over the manifest. Never runs extension code.
  *
  * A pinned official version released before manifests ships none. The record stays valid, but it is
- * left out of the index until a bump pins a version that ships one.
+ * left out of the index until a bump pins a version that ships one. A record whose id is in
+ * `blocked.json` is left out too.
  *
  * Usage: node scripts/build.ts
  */
 import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import manifestSchema from '@kubb/core/schemas/kubb-extension.json' with { type: 'json' }
+import { loadBlocked } from './lib/blocked.ts'
 import { buildRegistry } from './lib/build.ts'
 import { loadRecords } from './lib/load.ts'
 import { fromRoot } from './lib/paths.ts'
@@ -22,7 +24,8 @@ function writeJson({ path, data }: { path: string; data: unknown }): void {
   writeFileSync(file, `${JSON.stringify(data, null, 2)}\n`)
 }
 
-const records = loadRecords()
+const blocked = loadBlocked()
+const records = loadRecords().filter(({ record }) => !blocked.has(record.id))
 const { index, details } = await buildRegistry(records)
 
 rmSync(fromRoot('dist'), { recursive: true, force: true })

@@ -23,7 +23,7 @@ Merging a record approves one exact version for everyone who runs `kubb add`. Th
 ## Identity
 
 - [ ] The record owner matches the repository owner, and `id` is `<owner>/<slug>`.
-- [ ] `submittedBy` owns the repository or belongs to its organization. A pull request from the `discovery/` branch names the repository owner, who set the topic.
+- [ ] `submittedBy` owns the repository or belongs to its organization. Discovery commits its records to `main` without review and names the repository owner, who set the topic. To remove one, add it to `blocked.json`.
 - [ ] For npm: `package.json` names the same repository, and the npm maintainers are the people behind it.
 
 ## Package and version

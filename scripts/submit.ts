@@ -5,13 +5,15 @@
  * Artifact problems do not stop intake: they go in the pull request for the reviewer (REVIEW.md).
  *
  * Reads the issue from the environment, never from the command line: ISSUE_BODY and ISSUE_AUTHOR.
- * Discovery (scripts/discover.ts) sets DISCOVERED_SOURCE in place of the issue's Source.
+ * Discovery (scripts/discover.ts) sets DISCOVERED_SOURCE in place of the issue's Source. Nobody
+ * reviews a discovered record, so intake removes it and fails when the pinned version has problems.
  * Writes the issue comment to COMMENT_FILE on failure, and the pull request body to PR_BODY_FILE.
  */
-import { existsSync } from 'node:fs'
+import { existsSync, rmSync } from 'node:fs'
 import { isPackageName } from '@kubb/core'
 import { setOutput, writeMarkdown } from './lib/actions.ts'
 import { writeRecord } from './lib/changes.ts'
+import { loadBlocked } from './lib/blocked.ts'
 import { artifactLabel, checkArtifact } from './lib/check.ts'
 import { fetchLatestRelease, releaseOfTag, resolveTagCommit } from './lib/github.ts'
 import { fetchJson } from './lib/http.ts'
@@ -102,6 +104,8 @@ const id = `${owner}/${slug}`
 const relativePath = `${id}.json`
 if (existsSync(fromRoot(EXTENSIONS_DIR, relativePath))) fail(`\`${id}\` is already in the registry. The weekly bump moves its pin to each new version.`)
 
+if (loadBlocked().has(id)) fail(`\`${id}\` is blocked from the registry. See blocked.json.`)
+
 const categoryList = loadCategories()
 const categories = parseCategories({ input: fields.Categories ?? '', categories: categoryList })
 const now = toTimestamp(new Date())
@@ -124,6 +128,10 @@ console.log(`wrote ${EXTENSIONS_DIR}/${relativePath}`)
 
 // Problems reach the reviewer in the pull request. Text from the package stays inside a code block.
 const { problems } = await checkArtifact({ record, registryOverview: null, scope: SCOPE })
+if (process.env.DISCOVERED_SOURCE && problems.length) {
+  rmSync(fromRoot(EXTENSIONS_DIR, relativePath))
+  fail(`${id} was not added:\n${problems.join('\n')}`)
+}
 const checks = problems.length
   ? `<details><summary>Validation found problems for the reviewer</summary>
 

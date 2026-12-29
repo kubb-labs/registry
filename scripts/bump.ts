@@ -14,6 +14,7 @@ import { parseArgs } from 'node:util'
 import { setOutput, writeMarkdown } from './lib/actions.ts'
 import { writeRecord } from './lib/changes.ts'
 import { checkArtifact } from './lib/check.ts'
+import { loadBlocked } from './lib/blocked.ts'
 import { loadRecords } from './lib/load.ts'
 import { fetchLatestRelease, resolveTagCommit } from './lib/github.ts'
 import { fetchNpmLatest } from './lib/npm.ts'
@@ -45,7 +46,10 @@ async function findLatest({ artifact }: RegistryRecord): Promise<Latest> {
   return commit ? { version: release.version, pin: { tag: release.tag, commit } } : { problem: `the tag of release ${release.version} could not be read` }
 }
 
-const records = loadRecords().filter(({ record }) => !repoUrl || record.repository.url === repoUrl || record.repository.url.startsWith(`${repoUrl}/`))
+const blocked = loadBlocked()
+const records = loadRecords()
+  .filter(({ record }) => !blocked.has(record.id))
+  .filter(({ record }) => !repoUrl || record.repository.url === repoUrl || record.repository.url.startsWith(`${repoUrl}/`))
 for (const { record, path, registryOverview } of records) {
   const latest = await findLatest(record)
   if ('problem' in latest) {
