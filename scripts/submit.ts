@@ -33,17 +33,20 @@ function fail(message: string): never {
 type Resolved = Pick<RegistryRecord, 'artifact'> & { repositoryUrl: string }
 
 /**
- * An npm version and its repository: `version` or npm `latest`, and the repository the package
- * metadata names unless the source already gave one.
+ * An npm version and its repository: `version` or npm `latest`, its tarball integrity, and the
+ * repository the package metadata names unless the source already gave one. The validation below
+ * downloads the tarball and checks it against that integrity.
  */
 async function resolveNpm({ pkg, version: wanted, repositoryUrl }: { pkg: string; version?: string; repositoryUrl?: string }): Promise<Resolved> {
   const packument = await fetchPackument({ pkg, scope: SCOPE })
   if (!packument?.versions) fail('The npm package does not exist, or npm could not be reached.')
   const version = wanted ?? packument['dist-tags']?.latest
   if (!version || !packument.versions[version]) fail(wanted ? 'That version is not published on npm.' : 'The package has no `latest` version on npm.')
-  const url = repositoryUrl ?? repositoryUrlFromNpm(packument.versions[version]!.repository)
+  const { repository, dist } = packument.versions[version]!
+  const url = repositoryUrl ?? repositoryUrlFromNpm(repository)
   if (!url) fail('The npm package does not name a GitHub repository in its `package.json`. Submit the GitHub URL as the source instead.')
-  return { artifact: { kind: 'npm', package: pkg, version }, repositoryUrl: url }
+  if (!dist?.integrity?.startsWith('sha512-')) fail('That version has no SHA-512 integrity hash on npm, so the registry cannot pin its tarball.')
+  return { artifact: { kind: 'npm', package: pkg, version, integrity: dist.integrity }, repositoryUrl: url }
 }
 
 /**

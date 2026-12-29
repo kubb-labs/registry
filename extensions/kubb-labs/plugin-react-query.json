@@ -4,7 +4,8 @@
   "artifact": {
     "kind": "npm",
     "package": "@kubb/plugin-react-query",
-    "version": "5.14.14"
+    "version": "5.14.14",
+    "integrity": "sha512-+3oGhUuEfNM2/owBLViKWsaIw6Sk4PyWog32QU3t7sDYxxbQnGpJ5zs+YnHuF1FJvoYE/sMnpq5k5ZQt11jTGg=="
   },
   "repository": {
     "url": "https://github.com/kubb-labs/plugins/tree/main/packages/plugin-react-query"
@@ -21,7 +22,8 @@
       "artifact": {
         "kind": "npm",
         "package": "@kubb/plugin-react-query",
-        "version": "5.14.12"
+        "version": "5.14.12",
+        "integrity": "sha512-VElKhGVZEMnNvZlQ15XwHPoei2a6+85+ygPeeU+34wXIikciDywVyegTizjCvAFCh7eijY+02ewz6nFjkec5vQ=="
       },
       "compatibility": {
         "kubb": ">=5.27.1",
@@ -32,7 +34,8 @@
       "artifact": {
         "kind": "npm",
         "package": "@kubb/plugin-react-query",
-        "version": "5.14.4"
+        "version": "5.14.4",
+        "integrity": "sha512-sktTlQI4pwLRIEWaV7CfRfoYHd0VnsMHpqK2Qae55nZKkw5wRURwTygasakJtoMRffK26zqUjTAsr760vrXT+A=="
       },
       "compatibility": {
         "kubb": ">=5.19.0",

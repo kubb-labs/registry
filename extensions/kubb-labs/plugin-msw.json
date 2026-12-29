@@ -4,7 +4,8 @@
   "artifact": {
     "kind": "npm",
     "package": "@kubb/plugin-msw",
-    "version": "6.4.7"
+    "version": "6.4.7",
+    "integrity": "sha512-6Rw0lIJXMJeCnAQlWAJAB1XCyWvYYob25zSl6qyc1qdXak4bOBsiwrMJSFmbHGEUQt0fLTZmHu8em0FRYJWYrA=="
   },
   "repository": {
     "url": "https://github.com/kubb-labs/plugins/tree/main/packages/plugin-msw"
@@ -21,7 +22,8 @@
       "artifact": {
         "kind": "npm",
         "package": "@kubb/plugin-msw",
-        "version": "6.4.6"
+        "version": "6.4.6",
+        "integrity": "sha512-E+c73ckOWXWnhTJY2a0VMUYjtr25qMYIQn02W4qA2u+9HBTJBNuL+FOU5mYRGselRBn9EiibSY9FOYgWt6OM1Q=="
       },
       "compatibility": {
         "kubb": ">=5.27.1",
@@ -32,7 +34,8 @@
       "artifact": {
         "kind": "npm",
         "package": "@kubb/plugin-msw",
-        "version": "6.3.9"
+        "version": "6.3.9",
+        "integrity": "sha512-kW/I+vWA7oUkG76wvlh5nNb5O6rM6QFEFAtm1HaGzAT9DRJyxfZtOiQRj39P+n0gDDoDorLrDMTG/nZdVFxYXg=="
       },
       "compatibility": {
         "kubb": ">=5.19.0",

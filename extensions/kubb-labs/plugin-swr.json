@@ -4,7 +4,8 @@
   "artifact": {
     "kind": "npm",
     "package": "@kubb/plugin-swr",
-    "version": "5.12.14"
+    "version": "5.12.14",
+    "integrity": "sha512-bI0uIet1uLhxPAgDdOXrg2Oxw+zQuViOrpDfZg4y0SaDabdbkMQufMXskNqREB2p/FqalVLpiGPNraOGr7sN5A=="
   },
   "repository": {
     "url": "https://github.com/kubb-labs/plugins/tree/main/packages/plugin-swr"
@@ -21,7 +22,8 @@
       "artifact": {
         "kind": "npm",
         "package": "@kubb/plugin-swr",
-        "version": "5.12.12"
+        "version": "5.12.12",
+        "integrity": "sha512-rXtZLT8SA8PlnUYL9b8AyDX77OmsxfkxrvAxpyJDCFGAR9KKjsx7M9hRj3mXc2E3QQztBwcQkBVRFig62f4TOA=="
       },
       "compatibility": {
         "kubb": ">=5.27.1",
@@ -32,7 +34,8 @@
       "artifact": {
         "kind": "npm",
         "package": "@kubb/plugin-swr",
-        "version": "5.12.4"
+        "version": "5.12.4",
+        "integrity": "sha512-8PNpfsLM92/9LVoQkBqB/bl97N+cKZK/I06XhtSxZEtL2vkM9kpXEdyV25D38V4UFVxWeeWxTA6rmVGzHlwfDA=="
       },
       "compatibility": {
         "kubb": ">=5.19.0",

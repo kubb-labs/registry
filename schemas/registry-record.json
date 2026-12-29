@@ -88,12 +88,17 @@
     },
     "npmArtifact": {
       "type": "object",
-      "required": ["kind", "package", "version"],
+      "required": ["kind", "package", "version", "integrity"],
       "additionalProperties": false,
       "properties": {
         "kind": { "type": "string", "const": "npm" },
         "package": { "$ref": "#/definitions/packageName" },
-        "version": { "$ref": "#/definitions/version" }
+        "version": { "$ref": "#/definitions/version" },
+        "integrity": {
+          "type": "string",
+          "pattern": "^sha512-[A-Za-z0-9+/]{86}==$",
+          "description": "The 'sha512-<base64>' integrity npm publishes for the reviewed tarball. Clients refuse a tarball with another hash."
+        }
       }
     },
     "githubArtifact": {

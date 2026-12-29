@@ -70,7 +70,12 @@ A record lives at `extensions/<owner>/<slug>.json`, from the repository owner an
 {
   "$schema": "https://kubb.dev/schemas/registry-record.json",
   "id": "kubb-labs/plugin-zod",
-  "artifact": { "kind": "npm", "package": "@kubb/plugin-zod", "version": "5.4.4" },
+  "artifact": {
+    "kind": "npm",
+    "package": "@kubb/plugin-zod",
+    "version": "5.4.4",
+    "integrity": "sha512-…"
+  },
   "repository": { "url": "https://github.com/kubb-labs/plugins/tree/main/packages/plugin-zod" },
   "submittedAt": "2026-10-12T20:00:00Z",
   "submittedBy": "stijnvanhulle",
@@ -80,17 +85,17 @@ A record lives at `extensions/<owner>/<slug>.json`, from the repository owner an
 }
 ```
 
-| Field            | Set by   | Meaning                                                              |
-| ---------------- | -------- | -------------------------------------------------------------------- |
-| `id`             | Bot      | `<owner>/<slug>`, equal to the file path.                            |
-| `artifact`       | Bot      | The pinned npm version, or GitHub tag and commit.                    |
-| `repository.url` | Bot      | The source on GitHub.                                                |
-| `submittedAt`    | Bot      | When it was submitted. Never changes.                                |
-| `publishedAt`    | Reviewer | When the first version was approved. Never changes.                  |
-| `reviewedAt`     | Reviewer | When the pinned version was approved.                                |
-| `categories`     | Reviewer | Slugs from [`categories.json`](categories.json), main first.         |
-| `listing`        | Reviewer | Optional `displayName`, `description`, `tags`, and `icon` overrides. |
-| `releases`       | Bot      | Older approved versions, newest first, for older Kubb versions.      |
+| Field            | Set by   | Meaning                                                                     |
+| ---------------- | -------- | --------------------------------------------------------------------------- |
+| `id`             | Bot      | `<owner>/<slug>`, equal to the file path.                                   |
+| `artifact`       | Bot      | The pinned npm version and its tarball integrity, or GitHub tag and commit. |
+| `repository.url` | Bot      | The source on GitHub.                                                       |
+| `submittedAt`    | Bot      | When it was submitted. Never changes.                                       |
+| `publishedAt`    | Reviewer | When the first version was approved. Never changes.                         |
+| `reviewedAt`     | Reviewer | When the pinned version was approved.                                       |
+| `categories`     | Reviewer | Slugs from [`categories.json`](categories.json), main first.                |
+| `listing`        | Reviewer | Optional `displayName`, `description`, `tags`, and `icon` overrides.        |
+| `releases`       | Bot      | Older approved versions, newest first, for older Kubb versions.             |
 
 Each entry in `releases` holds an `artifact` and the `compatibility` its manifest declares. The bump keeps the last two approved versions. A version without a manifest is left out, since its compatibility is unknown. Reviewers don't edit it.
 
@@ -108,7 +113,7 @@ pnpm validate --online --changed --base origin/main  # changed records, against 
 
 Offline, it checks each record against its schema, path, and `categories.json`, and that no two records share a package. With `--changed`, it also checks that `submittedAt` and `publishedAt` did not move.
 
-Online, it checks that the pinned version exists and that its manifest and docs match the [manifest schema](https://github.com/kubb-labs/kubb/blob/main/packages/core/schemas/kubb-extension.json) and [Extension docs](https://kubb.dev/docs/5.x/reference/kit/extension-docs). It also checks that each version in `releases` declares the `compatibility` the record stores. For a GitHub release, it also checks the [From GitHub](#from-github) rules, that the tag still points to the commit, and that npm does not list the name.
+Online, it checks that the pinned version exists, that npm still serves the tarball with the pinned `integrity`, and that its manifest and docs match the [manifest schema](https://github.com/kubb-labs/kubb/blob/main/packages/core/schemas/kubb-extension.json) and [Extension docs](https://kubb.dev/docs/5.x/reference/kit/extension-docs). It also checks that each version in `releases` declares the `compatibility` the record stores. For a GitHub release, it also checks the [From GitHub](#from-github) rules, that the tag still points to the commit, and that npm does not list the name.
 
 `pnpm validate` only reads tarballs. The Load changed extensions job in the Validate workflow runs each changed extension, with no token and install scripts off. Set `GITHUB_TOKEN` to raise GitHub's limit of 60 requests an hour.
 

@@ -19,7 +19,7 @@ import { fetchLatestRelease, resolveTagCommit } from './lib/github.ts'
 import { fetchNpmLatest } from './lib/npm.ts'
 import { EXTENSIONS_DIR, fromRoot } from './lib/paths.ts'
 import { bumpRecord, nextReleases, releaseOf } from './lib/records.ts'
-import type { GitHubArtifact, RegistryRecord } from './lib/types.ts'
+import type { GitHubArtifact, NpmArtifact, RegistryRecord } from './lib/types.ts'
 
 const SCOPE = 'bump'
 const { values } = parseArgs({ options: { repo: { type: 'string' } } })
@@ -28,16 +28,16 @@ const now = new Date()
 const bumped: Array<string> = []
 const skipped: Array<string> = []
 
-type Latest = { version: string; pin?: Pick<GitHubArtifact, 'tag' | 'commit'> } | { problem: string }
+type Latest = { version: string; pin: Pick<GitHubArtifact, 'tag' | 'commit'> | Pick<NpmArtifact, 'integrity'> } | { problem: string }
 
 /**
- * The newest version a record can move to: npm `latest`, or the latest GitHub release with its tag
- * and commit. Gives the reason when there is none.
+ * The newest version a record can move to: npm `latest` with its tarball integrity, or the latest
+ * GitHub release with its tag and commit. Gives the reason when there is none.
  */
 async function findLatest({ artifact }: RegistryRecord): Promise<Latest> {
   if (artifact.kind === 'npm') {
-    const version = await fetchNpmLatest({ pkg: artifact.package, scope: SCOPE })
-    return version ? { version } : { problem: 'npm has no `latest` version' }
+    const latest = await fetchNpmLatest({ pkg: artifact.package, scope: SCOPE })
+    return latest ? { version: latest.version, pin: { integrity: latest.integrity } } : { problem: 'npm has no `latest` version with a SHA-512 integrity' }
   }
   const release = await fetchLatestRelease({ ...artifact, scope: SCOPE })
   if (!release) return { problem: 'GitHub has no latest release with a semver tag' }

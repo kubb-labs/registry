@@ -4,7 +4,8 @@
   "artifact": {
     "kind": "npm",
     "package": "@kubb/plugin-barrel",
-    "version": "5.45.0"
+    "version": "5.45.0",
+    "integrity": "sha512-gkx5fGvam6fIrInbUVPGIQsf7ssWlQp702UgKd66jPo919R0EyeLzQhemOXptjAj2EXoDgv3a2M8Vl26hN907g=="
   },
   "repository": {
     "url": "https://github.com/kubb-labs/kubb/tree/main/packages/plugin-barrel"
@@ -21,7 +22,8 @@
       "artifact": {
         "kind": "npm",
         "package": "@kubb/plugin-barrel",
-        "version": "5.44.0"
+        "version": "5.44.0",
+        "integrity": "sha512-EbIui7TYV48wmAcenlLf+VilZ7vTwoMIxoemI9md31TSGlsEbHkHJvqPmy4Ui/x+h0DQwWg22MoKDy0LThkSmg=="
       },
       "compatibility": {
         "kubb": ">=5.8.3",
@@ -32,7 +34,8 @@
       "artifact": {
         "kind": "npm",
         "package": "@kubb/plugin-barrel",
-        "version": "5.42.0"
+        "version": "5.42.0",
+        "integrity": "sha512-plDijUF0oBhIYKLLnl1oFFPAjoH1JycNQ8oz4WLwdDk6ZscIZOD2lBm5xJdnmW8FWlXKSd17xAEfXTKbIXi3aA=="
       },
       "compatibility": {
         "kubb": ">=5.8.3",

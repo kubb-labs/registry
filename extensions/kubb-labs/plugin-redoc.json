@@ -4,7 +4,8 @@
   "artifact": {
     "kind": "npm",
     "package": "@kubb/plugin-redoc",
-    "version": "5.2.22"
+    "version": "5.2.22",
+    "integrity": "sha512-R0+penT0JNphVI7kBWTKBoPrkBrKBX/t8YiinN/8WrNF0ZQYGr3Pz+x5hxy6kQppdbcZkNIQZxiNrZg9iEsSVA=="
   },
   "repository": {
     "url": "https://github.com/kubb-labs/plugins/tree/main/packages/plugin-redoc"
@@ -21,7 +22,8 @@
       "artifact": {
         "kind": "npm",
         "package": "@kubb/plugin-redoc",
-        "version": "5.2.21"
+        "version": "5.2.21",
+        "integrity": "sha512-eHgQ1prtgRaD0oa8CKFEimW2/4A4eI+8+V4uKzEAcAaEIVX7PQqMHJ08tzKwHQNa0Xc0q5hj4dKrxFsjcyq+mg=="
       },
       "compatibility": {
         "kubb": ">=5.27.1",
@@ -32,7 +34,8 @@
       "artifact": {
         "kind": "npm",
         "package": "@kubb/plugin-redoc",
-        "version": "5.2.13"
+        "version": "5.2.13",
+        "integrity": "sha512-wqhWdJ/ppdEB705wmm9nfkL5wHIGb/TbB9m/olB6j7OVtrhtda4VvExT/6diUnkVXXcoThkwKo/fdVVUzTci2g=="
       },
       "compatibility": {
         "kubb": ">=5.19.0",

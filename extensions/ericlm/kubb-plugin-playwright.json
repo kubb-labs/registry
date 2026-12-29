@@ -4,7 +4,8 @@
   "artifact": {
     "kind": "npm",
     "package": "kubb-plugin-playwright",
-    "version": "1.0.1"
+    "version": "1.0.1",
+    "integrity": "sha512-Zm2gFoojq+kcBOQdega2Ng1492YWLslNOlGrt4yXAQVOeL/h3v/G26wGwURO2SwAjkt6Pbp3Oma7wJlkfQN00A=="
   },
   "repository": {
     "url": "https://github.com/Ericlm/kubb-plugin-playwright"
@@ -21,7 +22,8 @@
       "artifact": {
         "kind": "npm",
         "package": "kubb-plugin-playwright",
-        "version": "0.1.0"
+        "version": "0.1.0",
+        "integrity": "sha512-tz/uAoC/lzOiqyQyHcovzpt5M5lN17hLsQJ8Lfw7OMVPwZiSis0m8/GiOKkBTvZz4lmx6K6aowCMNvVp07fLSg=="
       },
       "compatibility": {
         "kubb": ">=5.15.0",

@@ -4,7 +4,8 @@
   "artifact": {
     "kind": "npm",
     "package": "@kubb/plugin-zod",
-    "version": "5.14.4"
+    "version": "5.14.4",
+    "integrity": "sha512-9CUK+LGCIx36TZJL0MaiuS+xWup5NRyYVOK6oA/3eGKTiq38d372PQ3hKRqOkFiyDhtH6FAH5+my+Bl0i8p2uw=="
   },
   "repository": {
     "url": "https://github.com/kubb-labs/plugins/tree/main/packages/plugin-zod"
@@ -21,7 +22,8 @@
       "artifact": {
         "kind": "npm",
         "package": "@kubb/plugin-zod",
-        "version": "5.14.2"
+        "version": "5.14.2",
+        "integrity": "sha512-FRRK3jcT2rSddWOWlbeJqg9KEwo+P2e0G2uJ9rAtH4ZOIeK9EPFth7Us8lmfm1NIlnFwBs63lq7MtX0YXoj7HA=="
       },
       "compatibility": {
         "kubb": ">=5.27.1",
@@ -32,7 +34,8 @@
       "artifact": {
         "kind": "npm",
         "package": "@kubb/plugin-zod",
-        "version": "5.13.5"
+        "version": "5.13.5",
+        "integrity": "sha512-Sx8XTNBWU+pASLjx1hI3s9zpIPULL/rObZUSEMGWAtJ7Pb4n9Mj3OevAwtMGfeORErJJGHPKItKZmnNcWm9Auw=="
       },
       "compatibility": {
         "kubb": ">=5.19.0",

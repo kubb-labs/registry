@@ -4,7 +4,8 @@
   "artifact": {
     "kind": "npm",
     "package": "@kubb/plugin-cypress",
-    "version": "5.5.15"
+    "version": "5.5.15",
+    "integrity": "sha512-csmW7BNI/dnPGoXnx0eSNgsQ5D34tY6mfd+BvOvS/YsjAFW5PgHSt711yi/JZU56vS85RgmWtO0xBcbaBRSsLQ=="
   },
   "repository": {
     "url": "https://github.com/kubb-labs/plugins/tree/main/packages/plugin-cypress"
@@ -21,7 +22,8 @@
       "artifact": {
         "kind": "npm",
         "package": "@kubb/plugin-cypress",
-        "version": "5.5.14"
+        "version": "5.5.14",
+        "integrity": "sha512-S4tnWPLCZkaAnpQYrFte7gFh2oUoiZEjoHwt/YhbQLvg8rl/SoyQ3iFhLFUKa1FUiratAI3DtU/HVL2BNuhlVA=="
       },
       "compatibility": {
         "kubb": ">=5.27.1",
@@ -32,7 +34,8 @@
       "artifact": {
         "kind": "npm",
         "package": "@kubb/plugin-cypress",
-        "version": "5.5.6"
+        "version": "5.5.6",
+        "integrity": "sha512-nplugs0nFDX9oBZ/gOE7F6kXXFSEjLbA4sDeOc4eOivRSJAV9q5+cPLzai2nbkgZkRXH5YMiVHzYOQ4Y5WEAGg=="
       },
       "compatibility": {
         "kubb": ">=5.19.0",

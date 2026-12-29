@@ -4,7 +4,8 @@
   "artifact": {
     "kind": "npm",
     "package": "@kubb/plugin-ky",
-    "version": "0.9.1"
+    "version": "0.9.1",
+    "integrity": "sha512-0uzu6erugOSyeYzzhCJPiEvJGHsL+Y1eROhDXa9fF7k97TxoK+uNB8R2Z6Fd3FlWbHIWqgmZI67gXvi/GVD6rA=="
   },
   "repository": {
     "url": "https://github.com/kubb-labs/plugins/tree/main/packages/plugin-ky"
@@ -21,7 +22,8 @@
       "artifact": {
         "kind": "npm",
         "package": "@kubb/plugin-ky",
-        "version": "0.9.0"
+        "version": "0.9.0",
+        "integrity": "sha512-WP0WXBjoI2aeacZCPR7+MWwcoNPMmMYepg7rmpfH+E7D5+dN9ZekD6aw1DYnXtiVeDF6msWGC3oXSgVGu1he0Q=="
       },
       "compatibility": {
         "kubb": ">=5.27.1",
@@ -32,7 +34,8 @@
       "artifact": {
         "kind": "npm",
         "package": "@kubb/plugin-ky",
-        "version": "0.6.5"
+        "version": "0.6.5",
+        "integrity": "sha512-cBVoxpU9khrbWBfkLhrQzJCTkDHNzi6pvDFEg9GjriuQ7m1huUZ9ZxbnvCRkVBA+YGW3WNnRA06TC/I/t41j0A=="
       },
       "compatibility": {
         "kubb": ">=5.19.0",

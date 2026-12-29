@@ -4,7 +4,8 @@
   "artifact": {
     "kind": "npm",
     "package": "@kubb/plugin-valibot",
-    "version": "0.4.17"
+    "version": "0.4.17",
+    "integrity": "sha512-2dgFB/z9JFM1r0XurmMSGgS1BflInkBuf2dM/9Lu3SwWdidtT7GH7vHd8RuAeCW79MVcPL2r1fw6ZtjlxQz5VA=="
   },
   "repository": {
     "url": "https://github.com/kubb-labs/plugins/tree/main/packages/plugin-valibot"
@@ -21,7 +22,8 @@
       "artifact": {
         "kind": "npm",
         "package": "@kubb/plugin-valibot",
-        "version": "0.4.15"
+        "version": "0.4.15",
+        "integrity": "sha512-Tr1le7XJFcZPUQetOemPSftc2UqsG+PFRK7yzrXHhcMJV76GmsfF2+My80JjP3fPAGsEDrJqb1oSUU7gWvlZUw=="
       },
       "compatibility": {
         "kubb": ">=5.27.1",
@@ -32,7 +34,8 @@
       "artifact": {
         "kind": "npm",
         "package": "@kubb/plugin-valibot",
-        "version": "0.4.5"
+        "version": "0.4.5",
+        "integrity": "sha512-J6ADzH2JayO260dv+tADd+pJE18mHTS6Z8DeYLO//pdvACS+HotPjCl43soq0O2VosH256WDBw49Wd2ei96ESw=="
       },
       "compatibility": {
         "kubb": ">=5.19.0",

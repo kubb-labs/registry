@@ -16,9 +16,11 @@ function publish({ version, manifest }: { version: string; manifest: object }): 
   ]
 }
 
+const integrity = `sha512-${Buffer.alloc(64, 1).toString('base64')}`
+
 const record: RegistryRecord = {
   id: 'acme/kubb-plugin-x',
-  artifact: { kind: 'npm', package: '@acme/kubb-plugin-x', version: '2.0.0' },
+  artifact: { kind: 'npm', package: '@acme/kubb-plugin-x', version: '2.0.0', integrity },
   repository: { url: 'https://github.com/acme/kubb-plugin-x' },
   submittedAt: '2026-10-12T20:00:00Z',
   submittedBy: 'acme',
@@ -26,7 +28,7 @@ const record: RegistryRecord = {
   reviewedAt: '2026-10-12T20:00:00Z',
 }
 
-const release = { artifact: { kind: 'npm' as const, package: '@acme/kubb-plugin-x', version: '1.0.0' } }
+const release = { artifact: { kind: 'npm' as const, package: '@acme/kubb-plugin-x', version: '1.0.0', integrity } }
 
 afterEach(() => {
   vi.unstubAllGlobals()

@@ -7,7 +7,7 @@ import addFormats from 'ajv-formats'
 import { type ExtensionManifest, manifestProblems } from '@kubb/core'
 import manifestSchema from '@kubb/core/schemas/kubb-extension.json' with { type: 'json' }
 import recordSchema from '../../schemas/registry-record.json' with { type: 'json' }
-import type { GitHubArtifact, RegistryRecord, RegistryRelease } from './types.ts'
+import type { GitHubArtifact, NpmArtifact, RecordArtifact, RegistryRecord, RegistryRelease } from './types.ts'
 
 /** Owners and slugs: lowercase words joined by single hyphens. */
 export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
@@ -181,8 +181,9 @@ function compareVersions({ a, b }: { a: string; b: string }): number {
 }
 
 /**
- * Moves a record's pin to `latest` when that is newer, and stamps `reviewedAt`. A GitHub record also
- * takes the release's `pin`: its tag and commit. Returns null when the record is already current.
+ * Moves a record's pin to `latest` when that is newer, and stamps `reviewedAt`. The record also takes
+ * the new version's `pin`: the tarball integrity of an npm version, or a GitHub release's tag and
+ * commit. Returns null when the record is already current.
  * `submittedAt` and `publishedAt` never change.
  */
 export function bumpRecord({
@@ -193,11 +194,21 @@ export function bumpRecord({
 }: {
   record: RegistryRecord
   latest: string
-  pin?: Pick<GitHubArtifact, 'tag' | 'commit'>
+  pin: Pick<GitHubArtifact, 'tag' | 'commit'> | Pick<NpmArtifact, 'integrity'>
   now: Date
 }): RegistryRecord | null {
   if (compareVersions({ a: latest, b: record.artifact.version }) <= 0) return null
-  return { ...record, artifact: { ...record.artifact, version: latest, ...pin }, reviewedAt: toTimestamp(now) }
+  const { artifact } = record
+  const next: RecordArtifact | undefined =
+    artifact.kind === 'npm'
+      ? 'integrity' in pin
+        ? { ...artifact, version: latest, integrity: pin.integrity }
+        : undefined
+      : 'commit' in pin
+        ? { ...artifact, version: latest, tag: pin.tag, commit: pin.commit }
+        : undefined
+  if (!next) throw new Error(`the ${artifact.kind} pin of ${record.id} cannot take a ${'commit' in pin ? 'GitHub' : 'npm'} pin`)
+  return { ...record, artifact: next, reviewedAt: toTimestamp(now) }
 }
 
 /** Two releases with the same key declare the same Kubb and Node.js ranges. */

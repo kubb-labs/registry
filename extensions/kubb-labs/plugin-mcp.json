@@ -4,7 +4,8 @@
   "artifact": {
     "kind": "npm",
     "package": "@kubb/plugin-mcp",
-    "version": "5.9.15"
+    "version": "5.9.15",
+    "integrity": "sha512-uIuoniB9UYVGeGHrJ2ifAiGiGEEfG7ux9UOMuRIaI3hwcho/+yoOp20CNQs06Fh1jrNgDmPUxbuVRqhbo/CWMQ=="
   },
   "repository": {
     "url": "https://github.com/kubb-labs/plugins/tree/main/packages/plugin-mcp"
@@ -21,7 +22,8 @@
       "artifact": {
         "kind": "npm",
         "package": "@kubb/plugin-mcp",
-        "version": "5.9.13"
+        "version": "5.9.13",
+        "integrity": "sha512-vZQv7AzJZ1IL3Y7yQ5jRVQNIDNOIjMn0mtyCsk5NWIcQNSBJ/dJDVOIzYYlb+/G7xKNpat8+lavC/e9g8oz6sw=="
       },
       "compatibility": {
         "kubb": ">=5.27.1",
@@ -32,7 +34,8 @@
       "artifact": {
         "kind": "npm",
         "package": "@kubb/plugin-mcp",
-        "version": "5.9.5"
+        "version": "5.9.5",
+        "integrity": "sha512-3FRgT2hwah6j4cYzVKb60phiksUEBA9VApEVQyRSmt8BOVqJsyrPkhEh7twAky6icqJX10kTioAoJh1qPM0Hgw=="
       },
       "compatibility": {
         "kubb": ">=5.19.0",

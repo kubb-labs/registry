@@ -63,8 +63,8 @@ export function matchesIntegrity({ bytes, integrity }: { bytes: Uint8Array; inte
 }
 
 /**
- * The files an npm version ships that `wanted` accepts, by path relative to the package root, or
- * an error when the version or its tarball cannot be read.
+ * The files an npm version ships that `wanted` accepts, by path relative to the package root, and
+ * the integrity the tarball matched, or an error when the version or its tarball cannot be read.
  */
 export async function fetchPackageFiles({
   pkg,
@@ -76,7 +76,7 @@ export async function fetchPackageFiles({
   version: string
   wanted: (path: string) => boolean
   scope: string
-}): Promise<({ status: 'ok' } & TarFiles) | { status: 'error'; message: string }> {
+}): Promise<({ status: 'ok'; integrity: string } & TarFiles) | { status: 'error'; message: string }> {
   const packument = await fetchPackument({ pkg, scope })
   if (!packument) return { status: 'error', message: `could not read ${pkg} from npm` }
   const dist = packument.versions?.[version]?.dist
@@ -88,7 +88,7 @@ export async function fetchPackageFiles({
     const bytes = await fetchBytes({ url: tarball, timeout: 60_000 })
     if (!matchesIntegrity({ bytes, integrity })) return { status: 'error', message: `${pkg}@${version}: the tarball does not match its integrity hash` }
     const tar = gunzipSync(bytes, { maxOutputLength: MAX_TARBALL_BYTES })
-    return { status: 'ok', ...readTarFiles({ tar, wanted }) }
+    return { status: 'ok', integrity, ...readTarFiles({ tar, wanted }) }
   } catch (err) {
     return { status: 'error', message: `${pkg}@${version}: ${(err as Error).message}` }
   }

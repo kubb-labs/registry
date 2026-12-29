@@ -4,7 +4,8 @@
   "artifact": {
     "kind": "npm",
     "package": "@kubb/plugin-vue-query",
-    "version": "5.14.14"
+    "version": "5.14.14",
+    "integrity": "sha512-K06+deRsRhKa+JaPGUOgMo0CkRP5FTnTrGbVAA0pkZ1yhZNW8GcjjnhI2klrb0xhEPH4U4WUK9m3SoY2S3VZwg=="
   },
   "repository": {
     "url": "https://github.com/kubb-labs/plugins/tree/main/packages/plugin-vue-query"
@@ -21,7 +22,8 @@
       "artifact": {
         "kind": "npm",
         "package": "@kubb/plugin-vue-query",
-        "version": "5.14.12"
+        "version": "5.14.12",
+        "integrity": "sha512-/N0FoL8VkTAU6zSw6Z7/bB6PdrHmIWT4EUJ85K7NiNIZj3HAsyf1cE5qWp7+QXmRGofompZFGVYOZOKDQxrX9g=="
       },
       "compatibility": {
         "kubb": ">=5.27.1",
@@ -32,7 +34,8 @@
       "artifact": {
         "kind": "npm",
         "package": "@kubb/plugin-vue-query",
-        "version": "5.14.4"
+        "version": "5.14.4",
+        "integrity": "sha512-CQa8yMBQ5y//Hvs7cAHAj2UAAQe9EZ8mR5/xmLweD+EMojKy7xoERSjwJgmDyJ8mmo+TQjuXK4r26sd+0CD3lw=="
       },
       "compatibility": {
         "kubb": ">=5.19.0",

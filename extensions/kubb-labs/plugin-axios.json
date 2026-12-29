@@ -4,7 +4,8 @@
   "artifact": {
     "kind": "npm",
     "package": "@kubb/plugin-axios",
-    "version": "6.10.1"
+    "version": "6.10.1",
+    "integrity": "sha512-OB2N3VEwyZ2Xpc0slvfdqdr7zSZO3VaQUnBKesMaBySdzjz7lJw0G4HgfxUV3M7tuKUfMZveZda8sL0ev6g0jQ=="
   },
   "repository": {
     "url": "https://github.com/kubb-labs/plugins/tree/main/packages/plugin-axios"
@@ -21,7 +22,8 @@
       "artifact": {
         "kind": "npm",
         "package": "@kubb/plugin-axios",
-        "version": "6.10.0"
+        "version": "6.10.0",
+        "integrity": "sha512-4TH0Bh+44xLl5GYCE/nbHtRZeyZMqMVQfaI2dExWFhDHrozTHhjE/4JuadZpOwAerusmhYelCIAwCaMmI7OTxw=="
       },
       "compatibility": {
         "kubb": ">=5.27.1",
@@ -32,7 +34,8 @@
       "artifact": {
         "kind": "npm",
         "package": "@kubb/plugin-axios",
-        "version": "6.7.5"
+        "version": "6.7.5",
+        "integrity": "sha512-fHjn41V1c2JwfpZ6eBEorZwGvXgwBeF57uyQUCqXHikSzNSf4Rj7+ciVOMVy4C8zUyWiGNh8yqVhECw+4VvNSQ=="
       },
       "compatibility": {
         "kubb": ">=5.19.0",

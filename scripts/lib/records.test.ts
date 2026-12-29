@@ -14,9 +14,12 @@ import type { RegistryRecord } from './types.ts'
 
 const known = new Set(['validation', 'types'])
 
+/** A well-formed SHA-512 integrity: 64 bytes in base64. */
+const integrity = `sha512-${Buffer.alloc(64, 1).toString('base64')}`
+
 const record: RegistryRecord = {
   id: 'kubb-labs/plugin-zod',
-  artifact: { kind: 'npm', package: '@kubb/plugin-zod', version: '5.4.4' },
+  artifact: { kind: 'npm', package: '@kubb/plugin-zod', version: '5.4.4', integrity },
   repository: { url: 'https://github.com/kubb-labs/plugins/tree/main/packages/plugin-zod' },
   submittedAt: '2026-10-12T20:00:00Z',
   submittedBy: 'stijnvanhulle',
@@ -76,6 +79,8 @@ describe('validateRecord', () => {
     ['a missing field', { ...record, reviewedAt: undefined }],
     ['a timestamp with milliseconds', { ...record, reviewedAt: '2026-10-12T20:00:00.000Z' }],
     ['a version range', { ...record, artifact: { ...record.artifact, version: '^5.4.4' } }],
+    ['an npm pin without integrity', { ...record, artifact: { kind: 'npm', package: '@kubb/plugin-zod', version: '5.4.4' } }],
+    ['a SHA-1 integrity', { ...record, artifact: { ...record.artifact, integrity: 'sha1-ZXZpbA==' } }],
     ['an unknown key', { ...record, extra: true }],
     ['a repository outside GitHub', { ...record, repository: { url: 'https://gitlab.com/kubb-labs/plugins' } }],
     ['empty categories', { ...record, categories: [] }],
@@ -124,7 +129,7 @@ describe('validateRecord for a GitHub release', () => {
 
 describe('validateRecord for releases', () => {
   const release = (version: string) => ({
-    artifact: { kind: 'npm' as const, package: '@kubb/plugin-zod', version },
+    artifact: { kind: 'npm' as const, package: '@kubb/plugin-zod', version, integrity },
     compatibility: { kubb: '>=5.0.0' },
   })
   const validate = (releases: Array<unknown>) =>
@@ -146,7 +151,7 @@ describe('validateRecord for releases', () => {
   })
 
   it('rejects a release of another package', () => {
-    expect(validate([{ ...release('5.3.0'), artifact: { kind: 'npm', package: '@kubb/plugin-ts', version: '5.3.0' } }])).toStrictEqual([
+    expect(validate([{ ...release('5.3.0'), artifact: { kind: 'npm', package: '@kubb/plugin-ts', version: '5.3.0', integrity } }])).toStrictEqual([
       '/releases/0/artifact must pin @kubb/plugin-zod from npm, as the current pin does',
     ])
   })
@@ -256,10 +261,12 @@ describe('recordDateProblems', () => {
 })
 
 describe('bumpRecord', () => {
-  it('moves the pin and reviewedAt when latest is newer', () => {
-    expect(bumpRecord({ record, latest: '5.5.0', now: new Date('2026-10-19T08:00:00.123Z') })).toStrictEqual({
+  const nextIntegrity = `sha512-${Buffer.alloc(64, 2).toString('base64')}`
+
+  it('moves the pin, its integrity, and reviewedAt when latest is newer', () => {
+    expect(bumpRecord({ record, latest: '5.5.0', pin: { integrity: nextIntegrity }, now: new Date('2026-10-19T08:00:00.123Z') })).toStrictEqual({
       ...record,
-      artifact: { ...record.artifact, version: '5.5.0' },
+      artifact: { ...record.artifact, version: '5.5.0', integrity: nextIntegrity },
       reviewedAt: '2026-10-19T08:00:00Z',
     })
   })
@@ -285,7 +292,13 @@ describe('bumpRecord', () => {
     ['5.4.4-beta', '5.4.4-alpha', true],
     ['5.4.4-beta', '5.4.4-1', true],
   ])('latest %s over pin %s bumps: %s', (latest, version, bumps) => {
-    expect(bumpRecord({ record: { ...record, artifact: { ...record.artifact, version } }, latest, now: new Date() }) !== null).toBe(bumps)
+    expect(
+      bumpRecord({ record: { ...record, artifact: { ...record.artifact, version } }, latest, pin: { integrity: nextIntegrity }, now: new Date() }) !== null,
+    ).toBe(bumps)
+  })
+
+  it('refuses a pin of the other kind', () => {
+    expect(() => bumpRecord({ record, latest: '5.5.0', pin: { tag: 'v5.5.0', commit }, now: new Date() })).toThrow('cannot take a GitHub pin')
   })
 })
 

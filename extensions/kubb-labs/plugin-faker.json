@@ -4,7 +4,8 @@
   "artifact": {
     "kind": "npm",
     "package": "@kubb/plugin-faker",
-    "version": "5.6.16"
+    "version": "5.6.16",
+    "integrity": "sha512-QEZaJkFQbGgJVn62D+kNk7vOgWGnflPn4gIMNQ+GKMRd/MYc+06q2mO+EbvwaEEh0lZXAOYC2JOfZ64Prngotw=="
   },
   "repository": {
     "url": "https://github.com/kubb-labs/plugins/tree/main/packages/plugin-faker"
@@ -21,7 +22,8 @@
       "artifact": {
         "kind": "npm",
         "package": "@kubb/plugin-faker",
-        "version": "5.6.15"
+        "version": "5.6.15",
+        "integrity": "sha512-CO2y93WBLzznfyNEQHx0UMaSNqrUV6mYiaZYjJwBJmreQ+0ecpMRVYVCqIB9DLjo++IOo0EvcIMblnsh3m2Piw=="
       },
       "compatibility": {
         "kubb": ">=5.27.1",
@@ -32,7 +34,8 @@
       "artifact": {
         "kind": "npm",
         "package": "@kubb/plugin-faker",
-        "version": "5.6.7"
+        "version": "5.6.7",
+        "integrity": "sha512-/EnrQE5PBJqUZl2/IDj1xyiOJD0H8/bByEpjfMCqM0N5rhBwJaPUIC9TmsGzxm+TARsvmoYF2uLfrVFv4kKdlQ=="
       },
       "compatibility": {
         "kubb": ">=5.19.0",

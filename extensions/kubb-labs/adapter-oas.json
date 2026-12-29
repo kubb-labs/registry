@@ -4,7 +4,8 @@
   "artifact": {
     "kind": "npm",
     "package": "@kubb/adapter-oas",
-    "version": "5.45.0"
+    "version": "5.45.0",
+    "integrity": "sha512-nVudofCMJD3qEDaO6RHQnQ3aOLPt7lDYd3b7MppzES1Xf51HKHpWyEZwFYeqA9yv8MRBTj9bPkUPKkRL5vQw8g=="
   },
   "repository": {
     "url": "https://github.com/kubb-labs/kubb/tree/main/packages/adapter-oas"
@@ -21,7 +22,8 @@
       "artifact": {
         "kind": "npm",
         "package": "@kubb/adapter-oas",
-        "version": "5.44.0"
+        "version": "5.44.0",
+        "integrity": "sha512-R88peHV8n/W5q5qM/E1qNnZ3HdoS+HGx1A+744574WHRbhX9KXKJuUk4qahXopsRDzggCqPigUbWDtUkAWIbhQ=="
       },
       "compatibility": {
         "kubb": ">=5.8.3",
@@ -32,7 +34,8 @@
       "artifact": {
         "kind": "npm",
         "package": "@kubb/adapter-oas",
-        "version": "5.42.0"
+        "version": "5.42.0",
+        "integrity": "sha512-gh1CQbkT7hP9hQsTnnHlq7GJ2bo8pdrAzdkC4ZFis/qu5Ov2eBXd/q3EYtGuVhOu0Y8AGsMwSHzGfmo0Mzznlg=="
       },
       "compatibility": {
         "kubb": ">=5.8.3",

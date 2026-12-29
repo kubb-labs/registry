@@ -12,11 +12,14 @@ export function fetchPackument({ pkg, scope }: { pkg: string; scope: string }): 
 }
 
 /**
- * The version a package's `latest` dist-tag points at, or null when npm has no such package or
- * could not be reached.
+ * The version a package's `latest` dist-tag points at and its tarball integrity, or null when npm
+ * has no such package, could not be reached, or lists no SHA-512 integrity for that version.
  */
-export async function fetchNpmLatest({ pkg, scope }: { pkg: string; scope: string }): Promise<string | null> {
-  return (await fetchPackument({ pkg, scope }))?.['dist-tags']?.latest ?? null
+export async function fetchNpmLatest({ pkg, scope }: { pkg: string; scope: string }): Promise<{ version: string; integrity: string } | null> {
+  const packument = await fetchPackument({ pkg, scope })
+  const version = packument?.['dist-tags']?.latest
+  const integrity = version ? packument?.versions?.[version]?.dist?.integrity : undefined
+  return version && integrity?.startsWith('sha512-') ? { version, integrity } : null
 }
 
 /**
