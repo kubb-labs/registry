@@ -184,8 +184,8 @@ settings:
 catalogs:
   default:
     '@kubb/core':
-      specifier: ^5.45.0
-      version: 5.45.0
+      specifier: ^5.45.4
+      version: 5.45.4
     '@types/node':
       specifier: 26.6.12
       version: 26.6.12
@@ -217,7 +217,7 @@ importers:
     devDependencies:
       '@kubb/core':
         specifier: 'catalog:'
-        version: 5.45.0
+        version: 5.45.4
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -255,12 +255,12 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@kubb/ast@5.45.0':
-    resolution: {integrity: sha512-P2h2tnwT9R7UFD6dyuY7xc6RDb9BLvPVgPICWpj1/CC6vYXgY2vydSKe8R+hl0EUVWtEhHd6kScdIJBL57JNHA==}
+  '@kubb/ast@5.45.4':
+    resolution: {integrity: sha512-2p2hKNLuHDl9xlrxHJHS0WFIYY9P2hIGobSVB33RDJRIDeojUa6S2iMSaGYgekhEpKn3bJrCqd+om+tQt3gk+Q==}
     engines: {node: '>=22.22'}
 
-  '@kubb/core@5.45.0':
-    resolution: {integrity: sha512-uRC3PVMa23kEW5T07mdeRQqXTdvvwOAnyBkzvYy9VCko2XDRTn2uzAL7vujcaudMzSHinArJC5kt73psV5JutQ==}
+  '@kubb/core@5.45.4':
+    resolution: {integrity: sha512-cvRz1ZZoQ3+FDnMt0rJoen79zSzqB+okPBhj663hdIyXrIg8kZmEXoCX2/0b3m/7OHmuvpOro8ytQaOdBCDzVg==}
     engines: {node: '>=22.22'}
 
   '@oxc-project/types@0.156.0':
@@ -761,6 +761,36 @@ packages:
   '@vitest/spy@5.1.2':
     resolution: {integrity: sha512-PQl0/3+p9GaY71+MHywN6oyHfLhVDD5kcbm7oNRldA2F0ExMU3S8RQdnpteJ9gFAdK5P6KCgE6LqCpUgy57KzA==}
 
+  '@yuku-toolchain/darwin-arm64@0.30.2':
+    resolution: {integrity: sha512-OiAT1wBr+OE73Z4Q95CysZUwMhKPxhdJ5HpdmsUSjtbttTxgjebQb7KJFp6o4Zw0tkSDXkKLjnu8PajmG5aUdg==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@yuku-toolchain/darwin-x64@0.30.2':
+    resolution: {integrity: sha512-9rYAZjbKd0gPAI8nlEme03kKRfj7FcyeZVSpiEhFFipJlYD1vXekeHXvctzhTpAw9Hxz5WshKZrW9e/cwTEmNA==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@yuku-toolchain/linux-arm64@0.30.2':
+    resolution: {integrity: sha512-/IfXZZCM1Uu9+tjMpba1NUqYsOCXg+4C2L5P8ZurcXK5tsIfsVaHhK9dXStc89GFOHVzNjGuLG1so84kwdp7Mw==}
+    cpu: [arm64]
+    os: [linux]
+
+  '@yuku-toolchain/linux-x64@0.30.2':
+    resolution: {integrity: sha512-eBetIcKNwdauAAmTSX7NBvwip1xNHWRmtRUMZLJENYdtN/fTO9rjzcBj32gvgmRGN+H4U9CexafALqsIgLlznw==}
+    cpu: [x64]
+    os: [linux]
+
+  '@yuku-toolchain/win32-arm64@0.30.2':
+    resolution: {integrity: sha512-eGg+ziV9CeHBKuXjfyMQcS6lmvbPiLMXuJ3u6qzqdgMchPWrIlnVFb4N7AZF5LiFLyO651SgL4yrbJ+jXzR+NQ==}
+    cpu: [arm64]
+    os: [win32]
+
+  '@yuku-toolchain/win32-x64@0.30.2':
+    resolution: {integrity: sha512-VFgy7LafoNyz55BG+7CK0fHTaplhimu4my0GZOKmHFO6p/J0t4KXPwh2dxUKgKsobzrUTANxzGCzyXLYyXjw7A==}
+    cpu: [x64]
+    os: [win32]
+
   ajv-formats@3.0.1:
     resolution: {integrity: sha512-8iUql50EUR+uUcdRQ3HDqa6EVyo3docL8g5WJ3FNcWmu62IbkGUue/pEyLBW8VGKKucTPgqeks4fIU1DA4yowQ==}
     peerDependencies:
@@ -1089,6 +1119,15 @@ packages:
     engines: {node: '>= 14.6'}
     hasBin: true
 
+  yuku@0.30.2:
+    resolution: {integrity: sha512-kKeUUOX5Y8a0Yl21BVoNQKn0peozBH9TNmu2Y/8JR6ZaHwB4oMwhGq2MPbyvXt/ikIs0cSJo6BB8UATceEKW6A==}
+    engines: {node: '>=16.4.0'}
+    peerDependencies:
+      '@yuku-toolchain/wasm': 0.30.2
+    peerDependenciesMeta:
+      '@yuku-toolchain/wasm':
+        optional: true
+
 snapshots:
 
   '@jridgewell/resolve-uri@3.1.2': {}
@@ -1100,14 +1139,17 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@kubb/ast@5.45.0': {}
+  '@kubb/ast@5.45.4': {}
 
-  '@kubb/core@5.45.0':
+  '@kubb/core@5.45.4':
     dependencies:
-      '@kubb/ast': 5.45.0
+      '@kubb/ast': 5.45.4
       pretty-ms: 10.0.0
       tinyexec: 1.6.0
       verkit: 0.5.0
+      yuku: 0.30.2
+    transitivePeerDependencies:
+      - '@yuku-toolchain/wasm'
 
   '@oxc-project/types@0.156.0': {}
 
@@ -1358,6 +1400,24 @@ snapshots:
       vite: 8.3.7(@types/node@26.6.12)(yaml@2.9.1)
 
   '@vitest/spy@5.1.2': {}
+
+  '@yuku-toolchain/darwin-arm64@0.30.2':
+    optional: true
+
+  '@yuku-toolchain/darwin-x64@0.30.2':
+    optional: true
+
+  '@yuku-toolchain/linux-arm64@0.30.2':
+    optional: true
+
+  '@yuku-toolchain/linux-x64@0.30.2':
+    optional: true
+
+  '@yuku-toolchain/win32-arm64@0.30.2':
+    optional: true
+
+  '@yuku-toolchain/win32-x64@0.30.2':
+    optional: true
 
   ajv-formats@3.0.1(ajv@8.21.0):
     optionalDependencies:
@@ -1616,3 +1676,12 @@ snapshots:
   why-is-node-running@3.2.1: {}
 
   yaml@2.9.1: {}
+
+  yuku@0.30.2:
+    optionalDependencies:
+      '@yuku-toolchain/darwin-arm64': 0.30.2
+      '@yuku-toolchain/darwin-x64': 0.30.2
+      '@yuku-toolchain/linux-arm64': 0.30.2
+      '@yuku-toolchain/linux-x64': 0.30.2
+      '@yuku-toolchain/win32-arm64': 0.30.2
+      '@yuku-toolchain/win32-x64': 0.30.2
