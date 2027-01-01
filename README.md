@@ -118,7 +118,7 @@ Online, it checks that the pinned version exists and that its manifest and docs 
 | ------------------------------------------ | -------------------------------------- | ------------------------------------------------------------ |
 | [Submit](.github/workflows/submit.yml)     | A `submission` or `submit:` issue      | Writes the record and opens the review pull request.         |
 | [Validate](.github/workflows/validate.yml) | Pull requests, pushes, other workflows | Checks code and records, and loads changed extensions.       |
-| [Approve](.github/workflows/approve.yml)   | An approving review by a maintainer    | Stamps the approved records.                                 |
+| [Approve](.github/workflows/approve.yml)   | An approving review                    | Stamps the approved records.                                 |
 | [Bump](.github/workflows/bump.yml)         | Mondays, plugins releases              | Opens a pull request that moves pins to the newest versions. |
 | [Deploy](.github/workflows/deploy.yml)     | Pushes to `main`, daily                | Publishes to GitHub Pages.                                   |
 
