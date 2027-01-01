@@ -46,6 +46,7 @@ jobs:
         if: steps.existing.outputs.url == ''
         uses: kubb-labs/config/.github/setup@581bb7927752df62f5fd1d392414116b790c63e9 # main
         with:
+          node-version: 24
           cache: 'false'
 
       # The issue body is untrusted. It reaches the script only through the environment, and the

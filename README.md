@@ -124,7 +124,7 @@ Online, it checks that the pinned version exists and that its manifest and docs 
 
 ## Development
 
-Requires pnpm and Node.js 22.18 or later.
+Requires pnpm and Node.js 24 or later.
 
 ```sh
 pnpm install
