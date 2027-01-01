@@ -1,12 +1,15 @@
 name: Approve
 
-# Approving a pull request stamps its records as approved now (scripts/approve.ts), pushes that
-# commit, and starts Validate on it. Pull requests from forks get a read-only token, so they skip.
+# An approval by a maintainer stamps the records of a pull request as approved now (scripts/approve.ts),
+# pushes that commit, and starts Validate on it. Pull requests from forks get a read-only token, so they skip.
 on:
   pull_request_review:
     types: [submitted]
 
 permissions: {}
+
+# No cache at all. Caches are not signed, so a poisoned one would run with the write token of this workflow.
+cache-mode: none
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
@@ -26,6 +29,17 @@ jobs:
       GH_REPO: ${{ github.repository }}
       BRANCH: ${{ github.event.pull_request.head.ref }}
     steps:
+      # Anyone can approve a pull request on a public repository, so only count a reviewer who can push.
+      - name: Check that the reviewer is a maintainer
+        env:
+          REVIEWER: ${{ github.event.review.user.login }}
+        run: |
+          permission="$(gh api "repos/$GH_REPO/collaborators/$REVIEWER/permission" --jq .permission)"
+          if [ "$permission" != admin ] && [ "$permission" != write ]; then
+            echo "::error::$REVIEWER cannot push to this repository, so this approval stamps nothing."
+            exit 1
+          fi
+
       - name: Check out code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -35,7 +49,7 @@ jobs:
           persist-credentials: true
 
       - name: Setup Tools
-        uses: kubb-labs/config/.github/setup@581bb7927752df62f5fd1d392414116b790c63e9 # main
+        uses: kubb-labs/config/.github/setup@b030417a91450b224153c9920c4e87ac9873827c # main
         with:
           node-version: 24
           cache: 'false'
