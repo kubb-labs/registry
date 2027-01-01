@@ -46,6 +46,7 @@ jobs:
         if: steps.existing.outputs.url == ''
         uses: kubb-labs/config/.github/setup@581bb7927752df62f5fd1d392414116b790c63e9 # main
         with:
+          node-version: 24
           cache: 'false'
 
       # The issue body is untrusted. It reaches the script only through the environment, and the
@@ -64,7 +65,7 @@ jobs:
       - name: Open the pull request
         id: pr
         if: steps.submit.outcome == 'success'
-        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+        uses: peter-evans/create-pull-request@e5b5aa8e18f676760a46ca8f5678522165749f77 # v8.1.5
         with:
           branch: submission/${{ github.event.issue.number }}
           add-paths: extensions/**

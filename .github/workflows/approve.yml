@@ -37,6 +37,7 @@ jobs:
       - name: Setup Tools
         uses: kubb-labs/config/.github/setup@581bb7927752df62f5fd1d392414116b790c63e9 # main
         with:
+          node-version: 24
           cache: 'false'
 
       # A re-approval after the stamp, such as one a dismissed review needs, does not stamp again,
