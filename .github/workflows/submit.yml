@@ -6,6 +6,9 @@ on:
 
 permissions: {}
 
+# No cache at all. Caches are not signed, so a poisoned one would run with the write token of this workflow.
+cache-mode: none
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.issue.number }}
   cancel-in-progress: false
@@ -44,7 +47,7 @@ jobs:
 
       - name: Setup Tools
         if: steps.existing.outputs.url == ''
-        uses: kubb-labs/config/.github/setup@581bb7927752df62f5fd1d392414116b790c63e9 # main
+        uses: kubb-labs/config/.github/setup@b030417a91450b224153c9920c4e87ac9873827c # main
         with:
           node-version: 24
           cache: 'false'
